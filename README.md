@@ -11,6 +11,7 @@ Here each collaborators contribute in their own branches according to their part
 - Danial on cnn1 branch
 - Alen on cnn2 branch
 - Yeradil on augmentation branch
+- Aman on Power-spectrum data calculation and experiments with autoencoder
 
 ## Source
 
