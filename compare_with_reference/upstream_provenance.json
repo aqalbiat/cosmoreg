@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-10T13:23:31.122960+00:00",
+  "documentation": "https://camels-multifield-dataset.readthedocs.io/en/latest/inference.html",
+  "revision": "Unversioned released HTTP files; SHA-256 identifies exact downloaded bytes",
+  "files": {
+    "architecture.py": {
+      "url": "https://users.flatironinstitute.org/~fvillaescusa/priv/DEPnzxoWlaTQ6CjrXqsm0vYi8L7Jy/CMD/2D_maps/inference/scripts/architecture.py",
+      "sha256": "932d1906cf4645f86c8503ab22c78be4d91752f6e9d256aac7a7752fb2efe4f5",
+      "size_bytes": 125716
+    },
+    "data.py": {
+      "url": "https://users.flatironinstitute.org/~fvillaescusa/priv/DEPnzxoWlaTQ6CjrXqsm0vYi8L7Jy/CMD/2D_maps/inference/scripts/data.py",
+      "sha256": "142c76bbcd2dbe90c727bd38f60795e0b8c046a381014f1e7ad91c7253fc934f",
+      "size_bytes": 35590
+    },
+    "test.py": {
+      "url": "https://users.flatironinstitute.org/~fvillaescusa/priv/DEPnzxoWlaTQ6CjrXqsm0vYi8L7Jy/CMD/2D_maps/inference/scripts/test.py",
+      "sha256": "e89860ae08005709306927004313661e4e1a83206469db6c45f0f31db0dd9031",
+      "size_bytes": 10402
+    },
+    "train.py": {
+      "url": "https://users.flatironinstitute.org/~fvillaescusa/priv/DEPnzxoWlaTQ6CjrXqsm0vYi8L7Jy/CMD/2D_maps/inference/scripts/train.py",
+      "sha256": "6dcb95d4116b8fa566bd41d93fe0015ac6dec0a67d43381698fcaf7b861991fd",
+      "size_bytes": 13255
+    },
+    "utils.py": {
+      "url": "https://users.flatironinstitute.org/~fvillaescusa/priv/DEPnzxoWlaTQ6CjrXqsm0vYi8L7Jy/CMD/2D_maps/inference/scripts/utils.py",
+      "sha256": "91ee2938e83defbf88ea4e65e75096261a7b438481e45a0afc98a26113cf4b54",
+      "size_bytes": 4497
+    }
+  }
+}

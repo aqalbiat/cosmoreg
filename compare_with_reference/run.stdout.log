@@ -1,0 +1,252 @@
+development epoch 1/25 batch 50/180
+development epoch 1/25 batch 100/180
+development epoch 1/25 batch 150/180
+{"stage": "development", "epoch": 1, "train_objective": 7.057798861764255, "maps_seen": 5760, "validation_objective": 1.7165833028314301, "validation_mse_original": [0.0868753200566698, 0.07828188101628393], "seconds": 62.684320400003344}
+development epoch 2/25 batch 50/180
+development epoch 2/25 batch 100/180
+development epoch 2/25 batch 150/180
+{"stage": "development", "epoch": 2, "train_objective": 3.455924195846566, "maps_seen": 5760, "validation_objective": -0.6088353435814882, "validation_mse_original": [0.03891367853423986, 0.06394680044227571], "seconds": 57.552283799996076}
+development epoch 3/25 batch 50/180
+development epoch 3/25 batch 100/180
+development epoch 3/25 batch 150/180
+{"stage": "development", "epoch": 3, "train_objective": 0.15060687648646087, "maps_seen": 5760, "validation_objective": -7.484605834026711, "validation_mse_original": [0.0070833312463428584, 0.010963072388263707], "seconds": 57.39712189999409}
+development epoch 4/25 batch 50/180
+development epoch 4/25 batch 100/180
+development epoch 4/25 batch 150/180
+{"stage": "development", "epoch": 4, "train_objective": -5.059087963949532, "maps_seen": 5760, "validation_objective": -7.892062033710617, "validation_mse_original": [0.007050610672949072, 0.00853173080677978], "seconds": 57.40568130000611}
+development epoch 5/25 batch 50/180
+development epoch 5/25 batch 100/180
+development epoch 5/25 batch 150/180
+{"stage": "development", "epoch": 5, "train_objective": -7.0852596880243235, "maps_seen": 5760, "validation_objective": -8.162332532012211, "validation_mse_original": [0.004691968844922777, 0.01038316072506522], "seconds": 57.19898180000018}
+development epoch 6/25 batch 50/180
+development epoch 6/25 batch 100/180
+development epoch 6/25 batch 150/180
+{"stage": "development", "epoch": 6, "train_objective": -7.765129763708156, "maps_seen": 5760, "validation_objective": -8.841885025509757, "validation_mse_original": [0.004550225113670114, 0.006624609682697343], "seconds": 57.425498399999924}
+development epoch 7/25 batch 50/180
+development epoch 7/25 batch 100/180
+development epoch 7/25 batch 150/180
+{"stage": "development", "epoch": 7, "train_objective": -7.7566045432887485, "maps_seen": 5760, "validation_objective": -8.436060000632748, "validation_mse_original": [0.004951343932291183, 0.008638220372279425], "seconds": 57.35252529999707}
+development epoch 8/25 batch 50/180
+development epoch 8/25 batch 100/180
+development epoch 8/25 batch 150/180
+{"stage": "development", "epoch": 8, "train_objective": -7.459314469693949, "maps_seen": 5760, "validation_objective": -8.659276212097959, "validation_mse_original": [0.005346190743117584, 0.0066724422873787725], "seconds": 57.251548100000946}
+development epoch 9/25 batch 50/180
+development epoch 9/25 batch 100/180
+development epoch 9/25 batch 150/180
+{"stage": "development", "epoch": 9, "train_objective": -7.770050980284702, "maps_seen": 5760, "validation_objective": -9.37825135496657, "validation_mse_original": [0.0037659198174651376, 0.006948695273989626], "seconds": 57.295325400002184}
+development epoch 10/25 batch 50/180
+development epoch 10/25 batch 100/180
+development epoch 10/25 batch 150/180
+{"stage": "development", "epoch": 10, "train_objective": -8.793787744772562, "maps_seen": 5760, "validation_objective": -10.266079955569992, "validation_mse_original": [0.0024996701213950267, 0.00494947307985775], "seconds": 57.41571589999512}
+development epoch 11/25 batch 50/180
+development epoch 11/25 batch 100/180
+development epoch 11/25 batch 150/180
+{"stage": "development", "epoch": 11, "train_objective": -9.68358034176942, "maps_seen": 5760, "validation_objective": -10.898453995359585, "validation_mse_original": [0.0019448780218889374, 0.003493173322540386], "seconds": 57.15373840000393}
+development epoch 12/25 batch 50/180
+development epoch 12/25 batch 100/180
+development epoch 12/25 batch 150/180
+{"stage": "development", "epoch": 12, "train_objective": -9.886960424715078, "maps_seen": 5760, "validation_objective": -10.363500483763886, "validation_mse_original": [0.002617029413757272, 0.004211208210722846], "seconds": 57.198566899998696}
+development epoch 13/25 batch 50/180
+development epoch 13/25 batch 100/180
+development epoch 13/25 batch 150/180
+{"stage": "development", "epoch": 13, "train_objective": -9.6220151354178, "maps_seen": 5760, "validation_objective": -8.524382791395713, "validation_mse_original": [0.0028384651700529323, 0.017441590431578665], "seconds": 57.35501120000117}
+development epoch 14/25 batch 50/180
+development epoch 14/25 batch 100/180
+development epoch 14/25 batch 150/180
+{"stage": "development", "epoch": 14, "train_objective": -8.798739914107681, "maps_seen": 5760, "validation_objective": -10.123746090311885, "validation_mse_original": [0.00487047763941784, 0.003169277226009284], "seconds": 57.32797330000176}
+development epoch 15/25 batch 50/180
+development epoch 15/25 batch 100/180
+development epoch 15/25 batch 150/180
+{"stage": "development", "epoch": 15, "train_objective": -9.582825060633677, "maps_seen": 5760, "validation_objective": -9.417810933061805, "validation_mse_original": [0.005399129566938232, 0.0043588865539430826], "seconds": 57.41899989999365}
+development epoch 16/25 batch 50/180
+development epoch 16/25 batch 100/180
+development epoch 16/25 batch 150/180
+{"stage": "development", "epoch": 16, "train_objective": -10.619925304664912, "maps_seen": 5760, "validation_objective": -11.360303331414286, "validation_mse_original": [0.0024401658805260807, 0.0023751740873739664], "seconds": 57.46817849999934}
+development epoch 17/25 batch 50/180
+development epoch 17/25 batch 100/180
+development epoch 17/25 batch 150/180
+{"stage": "development", "epoch": 17, "train_objective": -11.04188238700118, "maps_seen": 5760, "validation_objective": -11.350592732555274, "validation_mse_original": [0.0024460201495693163, 0.0022637003391097073], "seconds": 57.33156400000007}
+development epoch 18/25 batch 50/180
+development epoch 18/25 batch 100/180
+development epoch 18/25 batch 150/180
+{"stage": "development", "epoch": 18, "train_objective": -10.944004386267391, "maps_seen": 5760, "validation_objective": -9.793696594787562, "validation_mse_original": [0.0044785188405271, 0.0034157056319758287], "seconds": 57.10139260000142}
+development epoch 19/25 batch 50/180
+development epoch 19/25 batch 100/180
+development epoch 19/25 batch 150/180
+{"stage": "development", "epoch": 19, "train_objective": -10.310866907018022, "maps_seen": 5760, "validation_objective": -11.441802939544019, "validation_mse_original": [0.001523637717673312, 0.003737403903195045], "seconds": 57.282577899997705}
+development epoch 20/25 batch 50/180
+development epoch 20/25 batch 100/180
+development epoch 20/25 batch 150/180
+{"stage": "development", "epoch": 20, "train_objective": -10.286821753835277, "maps_seen": 5760, "validation_objective": -10.41601752623051, "validation_mse_original": [0.0036456507852039607, 0.003058800331517068], "seconds": 57.40255870000692}
+development epoch 21/25 batch 50/180
+development epoch 21/25 batch 100/180
+development epoch 21/25 batch 150/180
+{"stage": "development", "epoch": 21, "train_objective": -10.924365118092899, "maps_seen": 5760, "validation_objective": -11.202916957055429, "validation_mse_original": [0.00200714160357672, 0.0030338961773616244], "seconds": 57.288909399998374}
+development epoch 22/25 batch 50/180
+development epoch 22/25 batch 100/180
+development epoch 22/25 batch 150/180
+{"stage": "development", "epoch": 22, "train_objective": -11.567392985179723, "maps_seen": 5760, "validation_objective": -12.122251332372553, "validation_mse_original": [0.0015586814297673857, 0.001902017121904935], "seconds": 57.58882210000593}
+development epoch 23/25 batch 50/180
+development epoch 23/25 batch 100/180
+development epoch 23/25 batch 150/180
+{"stage": "development", "epoch": 23, "train_objective": -11.923154828383089, "maps_seen": 5760, "validation_objective": -12.15353539842468, "validation_mse_original": [0.001041563132153842, 0.002679172308453422], "seconds": 57.490981900002225}
+development epoch 24/25 batch 50/180
+development epoch 24/25 batch 100/180
+development epoch 24/25 batch 150/180
+{"stage": "development", "epoch": 24, "train_objective": -11.597144326052554, "maps_seen": 5760, "validation_objective": -11.203503019386929, "validation_mse_original": [0.001301426133224815, 0.004583379751279674], "seconds": 57.179546200000914}
+development epoch 25/25 batch 50/180
+development epoch 25/25 batch 100/180
+development epoch 25/25 batch 150/180
+{"stage": "development", "epoch": 25, "train_objective": -11.113737176744856, "maps_seen": 5760, "validation_objective": -7.309285241654138, "validation_mse_original": [0.012004943728594284, 0.007262197757296357], "seconds": 57.122125800000504}
+refit epoch 1/25 batch 50/225
+refit epoch 1/25 batch 100/225
+refit epoch 1/25 batch 150/225
+refit epoch 1/25 batch 200/225
+{"stage": "refit", "epoch": 1, "train_objective": 6.917914710584849, "maps_seen": 7200, "seconds": 67.82741220000025}
+refit epoch 2/25 batch 50/225
+refit epoch 2/25 batch 100/225
+refit epoch 2/25 batch 150/225
+refit epoch 2/25 batch 200/225
+{"stage": "refit", "epoch": 2, "train_objective": 1.8362634099425141, "maps_seen": 7200, "seconds": 67.37449580000248}
+refit epoch 3/25 batch 50/225
+refit epoch 3/25 batch 100/225
+refit epoch 3/25 batch 150/225
+refit epoch 3/25 batch 200/225
+{"stage": "refit", "epoch": 3, "train_objective": -2.7236032852280596, "maps_seen": 7200, "seconds": 67.42947149999964}
+refit epoch 4/25 batch 50/225
+refit epoch 4/25 batch 100/225
+refit epoch 4/25 batch 150/225
+refit epoch 4/25 batch 200/225
+{"stage": "refit", "epoch": 4, "train_objective": -6.634027882222963, "maps_seen": 7200, "seconds": 67.45030589999806}
+refit epoch 5/25 batch 50/225
+refit epoch 5/25 batch 100/225
+refit epoch 5/25 batch 150/225
+refit epoch 5/25 batch 200/225
+{"stage": "refit", "epoch": 5, "train_objective": -7.770733263801459, "maps_seen": 7200, "seconds": 67.6497817000054}
+refit epoch 6/25 batch 50/225
+refit epoch 6/25 batch 100/225
+refit epoch 6/25 batch 150/225
+refit epoch 6/25 batch 200/225
+{"stage": "refit", "epoch": 6, "train_objective": -7.625012076518219, "maps_seen": 7200, "seconds": 67.47206010000082}
+refit epoch 7/25 batch 50/225
+refit epoch 7/25 batch 100/225
+refit epoch 7/25 batch 150/225
+refit epoch 7/25 batch 200/225
+{"stage": "refit", "epoch": 7, "train_objective": -7.394877869312648, "maps_seen": 7200, "seconds": 67.4698853000009}
+refit epoch 8/25 batch 50/225
+refit epoch 8/25 batch 100/225
+refit epoch 8/25 batch 150/225
+refit epoch 8/25 batch 200/225
+{"stage": "refit", "epoch": 8, "train_objective": -8.692962016081259, "maps_seen": 7200, "seconds": 67.54562639999494}
+refit epoch 9/25 batch 50/225
+refit epoch 9/25 batch 100/225
+refit epoch 9/25 batch 150/225
+refit epoch 9/25 batch 200/225
+{"stage": "refit", "epoch": 9, "train_objective": -9.707007321189566, "maps_seen": 7200, "seconds": 67.45392159999756}
+refit epoch 10/25 batch 50/225
+refit epoch 10/25 batch 100/225
+refit epoch 10/25 batch 150/225
+refit epoch 10/25 batch 200/225
+{"stage": "refit", "epoch": 10, "train_objective": -9.81737440371716, "maps_seen": 7200, "seconds": 67.51431139999477}
+refit epoch 11/25 batch 50/225
+refit epoch 11/25 batch 100/225
+refit epoch 11/25 batch 150/225
+refit epoch 11/25 batch 200/225
+{"stage": "refit", "epoch": 11, "train_objective": -9.154488536285312, "maps_seen": 7200, "seconds": 67.58021970000118}
+refit epoch 12/25 batch 50/225
+refit epoch 12/25 batch 100/225
+refit epoch 12/25 batch 150/225
+refit epoch 12/25 batch 200/225
+{"stage": "refit", "epoch": 12, "train_objective": -9.519707249523947, "maps_seen": 7200, "seconds": 67.57508039999811}
+refit epoch 13/25 batch 50/225
+refit epoch 13/25 batch 100/225
+refit epoch 13/25 batch 150/225
+refit epoch 13/25 batch 200/225
+{"stage": "refit", "epoch": 13, "train_objective": -10.540117370561745, "maps_seen": 7200, "seconds": 67.3576585999981}
+refit epoch 14/25 batch 50/225
+refit epoch 14/25 batch 100/225
+refit epoch 14/25 batch 150/225
+refit epoch 14/25 batch 200/225
+{"stage": "refit", "epoch": 14, "train_objective": -11.033993451647273, "maps_seen": 7200, "seconds": 67.76285950001329}
+refit epoch 15/25 batch 50/225
+refit epoch 15/25 batch 100/225
+refit epoch 15/25 batch 150/225
+refit epoch 15/25 batch 200/225
+{"stage": "refit", "epoch": 15, "train_objective": -10.438026435868725, "maps_seen": 7200, "seconds": 67.40336719999323}
+refit epoch 16/25 batch 50/225
+refit epoch 16/25 batch 100/225
+refit epoch 16/25 batch 150/225
+refit epoch 16/25 batch 200/225
+{"stage": "refit", "epoch": 16, "train_objective": -10.360823784703134, "maps_seen": 7200, "seconds": 67.45790619999752}
+refit epoch 17/25 batch 50/225
+refit epoch 17/25 batch 100/225
+refit epoch 17/25 batch 150/225
+refit epoch 17/25 batch 200/225
+{"stage": "refit", "epoch": 17, "train_objective": -10.976176200170787, "maps_seen": 7200, "seconds": 67.61981449999439}
+refit epoch 18/25 batch 50/225
+refit epoch 18/25 batch 100/225
+refit epoch 18/25 batch 150/225
+refit epoch 18/25 batch 200/225
+{"stage": "refit", "epoch": 18, "train_objective": -11.940520544762503, "maps_seen": 7200, "seconds": 67.50510520000535}
+refit epoch 19/25 batch 50/225
+refit epoch 19/25 batch 100/225
+refit epoch 19/25 batch 150/225
+refit epoch 19/25 batch 200/225
+{"stage": "refit", "epoch": 19, "train_objective": -11.558557980225274, "maps_seen": 7200, "seconds": 67.51417929999297}
+refit epoch 20/25 batch 50/225
+refit epoch 20/25 batch 100/225
+refit epoch 20/25 batch 150/225
+refit epoch 20/25 batch 200/225
+{"stage": "refit", "epoch": 20, "train_objective": -11.075643708555035, "maps_seen": 7200, "seconds": 67.54354280000553}
+refit epoch 21/25 batch 50/225
+refit epoch 21/25 batch 100/225
+refit epoch 21/25 batch 150/225
+refit epoch 21/25 batch 200/225
+{"stage": "refit", "epoch": 21, "train_objective": -10.742904512494446, "maps_seen": 7200, "seconds": 67.58046070000273}
+refit epoch 22/25 batch 50/225
+refit epoch 22/25 batch 100/225
+refit epoch 22/25 batch 150/225
+refit epoch 22/25 batch 200/225
+{"stage": "refit", "epoch": 22, "train_objective": -12.21421221441468, "maps_seen": 7200, "seconds": 67.5147197000042}
+refit epoch 23/25 batch 50/225
+refit epoch 23/25 batch 100/225
+refit epoch 23/25 batch 150/225
+refit epoch 23/25 batch 200/225
+{"stage": "refit", "epoch": 23, "train_objective": -12.676208748049069, "maps_seen": 7200, "seconds": 67.59903009999834}
+refit epoch 24/25 batch 50/225
+refit epoch 24/25 batch 100/225
+refit epoch 24/25 batch 150/225
+refit epoch 24/25 batch 200/225
+{"stage": "refit", "epoch": 24, "train_objective": -11.972603592936093, "maps_seen": 7200, "seconds": 67.43076879999717}
+refit epoch 25/25 batch 50/225
+refit epoch 25/25 batch 100/225
+refit epoch 25/25 batch 150/225
+refit epoch 25/25 batch 200/225
+{"stage": "refit", "epoch": 25, "train_objective": -11.648850447044808, "maps_seen": 7200, "seconds": 67.55197120000958}
+# CAMELS reference comparison
+
+Primary comparison completed on IllustrisTNG LH Mtot z=0, level 3.
+
+Both pipelines score the same 1,800 original maps from 120 simulations. Metrics are per map in original parameter units.
+
+| Pipeline / difference | Target | MAE (95% CI) | RMSE (95% CI) |
+|---|---|---|---|
+| local | Omega_m | 0.014682 [0.013701, 0.015704] | 0.019226 [0.018000, 0.020457] |
+| local | sigma_8 | 0.025463 [0.023649, 0.027383] | 0.032487 [0.030261, 0.034782] |
+| reference | Omega_m | 0.023063 [0.021135, 0.025021] | 0.029998 [0.027733, 0.032216] |
+| reference | sigma_8 | 0.039704 [0.036285, 0.043175] | 0.050252 [0.046494, 0.053979] |
+| reference_minus_local | Omega_m | 0.008381 [0.007033, 0.009781] | 0.010772 [0.009048, 0.012503] |
+| reference_minus_local | sigma_8 | 0.014241 [0.010779, 0.017728] | 0.017764 [0.014112, 0.021308] |
+
+Differences are reference minus local; negative values favor the reference. Intervals use 10,000 paired simulation-cluster bootstrap draws, retaining all 15 maps per sampled simulation.
+
+This compares two pipelines. Input scaling, target scaling, augmentation, objectives, optimizer schedules, and training budgets differ. It does not isolate an architecture effect or reproduce the published 50-trial/200-epoch benchmark.
+
+The local model was selected only from the established tagged development searches and its saved final checkpoint was verified against the current development identities, labels and normalization. The historical shared leaderboard is excluded consistently with the existing final workflow. These test simulations had been evaluated in earlier repository work; this comparison holds them out from all new fitting and selection.
+
+One training seed (42) was used. The confidence intervals quantify test-sample uncertainty, not variation across training seeds. Saved reference predictive standard deviations are separate model outputs and have not been calibrated here. The other four parameter heads were not supervised and must not be used as estimates.
+
+No published checkpoint was scored because independent held-out provenance was unavailable. Optional SIMBA transfer was not run: matching maps, labels and matched-realization provenance are absent locally. See README.md for the exact command after supplying those inputs.
+
+See REFERENCE.md for verified release details and departures, config.json for the declared budget, settings_lock.json for the pre-test lock, split_audit.json for all IDs/hashes, checkpoint_audit.json for reuse evidence, predictions.csv / aligned_predictions.npz for paired predictions, paired_bootstrap.npz for the common sampled IDs, and training/ for epoch histories and resumable checkpoints.
+

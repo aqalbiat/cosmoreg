@@ -1,0 +1,39 @@
+{
+  "level": 3,
+  "field": "Mtot",
+  "suite": "IllustrisTNG",
+  "simulation_set": "LH",
+  "redshift": "0.00",
+  "seed": 42,
+  "validation_fold": 5,
+  "epochs": 25,
+  "refit_rule": "25 epochs on all five development folds, retain last epoch (existing repository protocol)",
+  "trial_count": 1,
+  "reference": {
+    "architecture": "o3_err",
+    "hidden": 6,
+    "dropout": 0.2,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "min_lr": 1e-9,
+    "weight_decay": 0.0001,
+    "betas": [0.5, 0.999],
+    "cycle_steps_up": 500,
+    "cycle_steps_down": 500,
+    "augmentation": "one uniformly sampled D4 rotation/reflection per training map per epoch",
+    "validation_augmentation": "none",
+    "smoothing_pixels": 0,
+    "monopole": true,
+    "precision": "float32"
+  },
+  "local_selection": {
+    "sources": ["results_level3_alen.json", "results_level3_danial.json"],
+    "rule": "minimum saved level-3 fold-5 unscaled two-target validation MSE across established tagged clean searches; lexical model-name tie break",
+    "excluded": "shared results_level3.json is a distinct historical run, excluded consistently with final_train_cnn.py and reports/v1/report.tex",
+    "checkpoint": "checkpoints/final/model_16_5_level3.pt"
+  },
+  "bootstrap": {"replicates": 10000, "seed": 20261210, "unit": "simulation_id", "confidence": 0.95},
+  "metric_unit": "individual original maps, without test-time augmentation",
+  "published_checkpoint": "omitted: no non-overlap provenance for this split",
+  "transfer": "optional; no SIMBA download in primary run"
+}

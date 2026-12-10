@@ -1,0 +1,27 @@
+{
+  "development_train": {
+    "mean": 11.101269751169168,
+    "std": 0.48876407723486565,
+    "pixels": 377487360,
+    "fit_groups": [
+      "maps2d\\level3\\fold1",
+      "maps2d\\level3\\fold2",
+      "maps2d\\level3\\fold3",
+      "maps2d\\level3\\fold4"
+    ],
+    "accumulation_dtype": "float64"
+  },
+  "development_all": {
+    "mean": 11.098602020096045,
+    "std": 0.48973110556172217,
+    "pixels": 471859200,
+    "fit_groups": [
+      "maps2d\\level3\\fold1",
+      "maps2d\\level3\\fold2",
+      "maps2d\\level3\\fold3",
+      "maps2d\\level3\\fold4",
+      "maps2d\\level3\\fold5"
+    ],
+    "accumulation_dtype": "float64"
+  }
+}

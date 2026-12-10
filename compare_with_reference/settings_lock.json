@@ -1,0 +1,66 @@
+{
+  "locked_utc": "2026-12-10T14:17:29.678492+00:00",
+  "configuration": {
+    "level": 3,
+    "field": "Mtot",
+    "suite": "IllustrisTNG",
+    "simulation_set": "LH",
+    "redshift": "0.00",
+    "seed": 42,
+    "validation_fold": 5,
+    "epochs": 25,
+    "refit_rule": "25 epochs on all five development folds, retain last epoch (existing repository protocol)",
+    "trial_count": 1,
+    "reference": {
+      "architecture": "o3_err",
+      "hidden": 6,
+      "dropout": 0.2,
+      "batch_size": 32,
+      "lr": 0.0003,
+      "min_lr": 1e-09,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "cycle_steps_up": 500,
+      "cycle_steps_down": 500,
+      "augmentation": "one uniformly sampled D4 rotation/reflection per training map per epoch",
+      "validation_augmentation": "none",
+      "smoothing_pixels": 0,
+      "monopole": true,
+      "precision": "float32"
+    },
+    "local_selection": {
+      "sources": [
+        "results_level3_alen.json",
+        "results_level3_danial.json"
+      ],
+      "rule": "minimum saved level-3 fold-5 unscaled two-target validation MSE across established tagged clean searches; lexical model-name tie break",
+      "excluded": "shared results_level3.json is a distinct historical run, excluded consistently with final_train_cnn.py and reports/v1/report.tex",
+      "checkpoint": "checkpoints/final/model_16_5_level3.pt"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261210,
+      "unit": "simulation_id",
+      "confidence": 0.95
+    },
+    "metric_unit": "individual original maps, without test-time augmentation",
+    "published_checkpoint": "omitted: no non-overlap provenance for this split",
+    "transfer": "optional; no SIMBA download in primary run"
+  },
+  "source_hashes": {
+    "config.json": "c37990a0d4dfc4ce619430c5bac0baca1301caf06c079b15cf740a0ae6145d4e",
+    "experiment.py": "40bd661d170f1b6c02d82f52f5b4dfdbb10e5edd4d1793a5fd917c1d8b5e2519",
+    "normalization.json": "8e0d266e304716295aa1c78ea180708fdfe33715a17a9b01f596c2e6daef2e90",
+    "split_audit.json": "fc30cc402cc3f575c4c0f14cc8090939f00ec5cb3318183c484a45a5f7a175bb",
+    "selection.json": "65ddff655d1dd9570446b8a0cfca45f1824a124fe4eeb36651022d5edab9cc22",
+    "upstream_provenance.json": "9eb5e5cefd822d4747d6e0885c1a15f427df243273072871e7b3df07c8824730",
+    "checkpoints\\local_final.pt": "a25849c993b78201ae85417dccb4f1350c60de3b1bd17498d088d36b9453318b",
+    "sources\\local_architecture.py": "38e9d343986761a02026f1f30d628342705533b415ad825a85003e95667e2028",
+    "upstream\\architecture.py": "932d1906cf4645f86c8503ab22c78be4d91752f6e9d256aac7a7752fb2efe4f5"
+  },
+  "reference_final_sha256": "22f3a047ce2d920fac4420107658737d3f7445b3df238d11914ab73e3cd03654",
+  "test_predictions_read": false
+}

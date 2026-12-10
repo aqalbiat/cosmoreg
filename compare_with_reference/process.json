@@ -1,0 +1,7 @@
+﻿{
+    "pid":  7220,
+    "executable":  "C:\\Users\\AMAN\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "command":  "python -u -m compare_with_reference.experiment run",
+    "working_directory":  "D:\\myfiles\\NU\\csci494\\upload\\cosmoreg",
+    "started_utc":  "2026-12-10T13:25:09.4896040Z"
+}

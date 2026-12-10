@@ -1,0 +1,78 @@
+{
+  "local": {
+    "model": "model_16_5",
+    "checkpoint_sha256": "a25849c993b78201ae85417dccb4f1350c60de3b1bd17498d088d36b9453318b",
+    "preprocessing": {
+      "log10_floor": 1e-05,
+      "mean": 11.098620414733887,
+      "std": 0.48973068594932556
+    },
+    "targets": "original units",
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "epochs": 25,
+    "seed": 42,
+    "augmentation": "none",
+    "schedule": "CosineAnnealingLR T_max=25 eta_min=1e-5",
+    "gradient_clip_norm": 1.0,
+    "checkpoint_reused": true
+  },
+  "reference": {
+    "architecture": "o3_err",
+    "hidden": 6,
+    "dropout": 0.2,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "min_lr": 1e-09,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "cycle_steps_up": 500,
+    "cycle_steps_down": 500,
+    "augmentation": "one uniformly sampled D4 rotation/reflection per training map per epoch",
+    "validation_augmentation": "none",
+    "smoothing_pixels": 0,
+    "monopole": true,
+    "precision": "float32",
+    "normalization": {
+      "development_train": {
+        "mean": 11.101269751169168,
+        "std": 0.48876407723486565,
+        "pixels": 377487360,
+        "fit_groups": [
+          "maps2d\\level3\\fold1",
+          "maps2d\\level3\\fold2",
+          "maps2d\\level3\\fold3",
+          "maps2d\\level3\\fold4"
+        ],
+        "accumulation_dtype": "float64"
+      },
+      "development_all": {
+        "mean": 11.098602020096045,
+        "std": 0.48973110556172217,
+        "pixels": 471859200,
+        "fit_groups": [
+          "maps2d\\level3\\fold1",
+          "maps2d\\level3\\fold2",
+          "maps2d\\level3\\fold3",
+          "maps2d\\level3\\fold4",
+          "maps2d\\level3\\fold5"
+        ],
+        "accumulation_dtype": "float64"
+      }
+    },
+    "seed": 42,
+    "development_epochs": 25,
+    "refit_epochs": 25,
+    "targets": "fixed prior normalization, mean columns 0,1; std columns 6,7",
+    "trial_count": 1
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "source": "results_level3_alen.json",
+  "model": "model_16_5",
+  "validation_mse": 0.0005498954592945261,
+  "rule": "minimum saved level-3 fold-5 unscaled two-target validation MSE across established tagged clean searches; lexical model-name tie break",
+  "created_utc": "2026-12-10T13:23:14.841583+00:00",
+  "excluded": "shared results_level3.json is a distinct historical run, excluded consistently with final_train_cnn.py and reports/v1/report.tex",
+  "candidates": [
+    {
+      "source": "results_level3_alen.json",
+      "model": "model_16_4",
+      "validation_mse": 0.0005674273920400689
+    },
+    {
+      "source": "results_level3_alen.json",
+      "model": "model_14_2",
+      "validation_mse": 0.0007600202322161446
+    },
+    {
+      "source": "results_level3_alen.json",
+      "model": "model_16_3",
+      "validation_mse": 0.0006405625020205561
+    },
+    {
+      "source": "results_level3_alen.json",
+      "model": "model_16_7",
+      "validation_mse": 0.0006502295760179146
+    },
+    {
+      "source": "results_level3_alen.json",
+      "model": "model_16_5",
+      "validation_mse": 0.0005498954592945261
+    },
+    {
+      "source": "results_level3_danial.json",
+      "model": "model_10_5",
+      "validation_mse": 0.0007616989023517817
+    },
+    {
+      "source": "results_level3_danial.json",
+      "model": "model_8_5",
+      "validation_mse": 0.000807810561834938
+    },
+    {
+      "source": "results_level3_danial.json",
+      "model": "model_8_4",
+      "validation_mse": 0.0009602531810135891
+    },
+    {
+      "source": "results_level3_danial.json",
+      "model": "model_10_4",
+      "validation_mse": 0.0010025607810045282
+    },
+    {
+      "source": "results_level3_danial.json",
+      "model": "model_8_2",
+      "validation_mse": 0.0013123690719819732
+    }
+  ],
+  "level": 3,
+  "test_metrics_consulted_for_selection": false
+}

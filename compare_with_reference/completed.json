@@ -1,0 +1,18 @@
+{
+  "state": "complete",
+  "completed_utc": "2026-12-10T14:17:55.534972+00:00",
+  "verified": true,
+  "development_epochs": 25,
+  "refit_epochs": 25,
+  "development_seconds": 1438.6899491000077,
+  "refit_seconds": 1688.1839558000065,
+  "test_maps": 1800,
+  "test_simulations": 120,
+  "local_model": "model_16_5",
+  "local_checkpoint_reused": true,
+  "reference_model": "CMD o3_err",
+  "result": "Local pipeline has lower MAE and RMSE for both parameters; all paired 95% reference-minus-local intervals are positive, conditional on fixed models.",
+  "limitation": "Reduced one-trial, 25-epoch budget; pipeline comparison, single seed, historical test set.",
+  "optional_transfer": "not run; see transfer_status.json",
+  "initial_setup_issue": "Initial prepare encountered a circular JSON reference; corrected before successful prepare, smoke test, locking and training. Historical prepare_failure.json retained."
+}

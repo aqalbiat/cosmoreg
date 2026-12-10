@@ -1,0 +1,219 @@
+{
+  "created_utc": "2026-12-10T14:17:29.330463+00:00",
+  "stage": "refit",
+  "epochs": 25,
+  "history": [
+    {
+      "epoch": 1,
+      "train_objective": 6.917914710584849,
+      "maps_seen": 7200,
+      "seconds": 67.82741220000025
+    },
+    {
+      "epoch": 2,
+      "train_objective": 1.8362634099425141,
+      "maps_seen": 7200,
+      "seconds": 67.37449580000248
+    },
+    {
+      "epoch": 3,
+      "train_objective": -2.7236032852280596,
+      "maps_seen": 7200,
+      "seconds": 67.42947149999964
+    },
+    {
+      "epoch": 4,
+      "train_objective": -6.634027882222963,
+      "maps_seen": 7200,
+      "seconds": 67.45030589999806
+    },
+    {
+      "epoch": 5,
+      "train_objective": -7.770733263801459,
+      "maps_seen": 7200,
+      "seconds": 67.6497817000054
+    },
+    {
+      "epoch": 6,
+      "train_objective": -7.625012076518219,
+      "maps_seen": 7200,
+      "seconds": 67.47206010000082
+    },
+    {
+      "epoch": 7,
+      "train_objective": -7.394877869312648,
+      "maps_seen": 7200,
+      "seconds": 67.4698853000009
+    },
+    {
+      "epoch": 8,
+      "train_objective": -8.692962016081259,
+      "maps_seen": 7200,
+      "seconds": 67.54562639999494
+    },
+    {
+      "epoch": 9,
+      "train_objective": -9.707007321189566,
+      "maps_seen": 7200,
+      "seconds": 67.45392159999756
+    },
+    {
+      "epoch": 10,
+      "train_objective": -9.81737440371716,
+      "maps_seen": 7200,
+      "seconds": 67.51431139999477
+    },
+    {
+      "epoch": 11,
+      "train_objective": -9.154488536285312,
+      "maps_seen": 7200,
+      "seconds": 67.58021970000118
+    },
+    {
+      "epoch": 12,
+      "train_objective": -9.519707249523947,
+      "maps_seen": 7200,
+      "seconds": 67.57508039999811
+    },
+    {
+      "epoch": 13,
+      "train_objective": -10.540117370561745,
+      "maps_seen": 7200,
+      "seconds": 67.3576585999981
+    },
+    {
+      "epoch": 14,
+      "train_objective": -11.033993451647273,
+      "maps_seen": 7200,
+      "seconds": 67.76285950001329
+    },
+    {
+      "epoch": 15,
+      "train_objective": -10.438026435868725,
+      "maps_seen": 7200,
+      "seconds": 67.40336719999323
+    },
+    {
+      "epoch": 16,
+      "train_objective": -10.360823784703134,
+      "maps_seen": 7200,
+      "seconds": 67.45790619999752
+    },
+    {
+      "epoch": 17,
+      "train_objective": -10.976176200170787,
+      "maps_seen": 7200,
+      "seconds": 67.61981449999439
+    },
+    {
+      "epoch": 18,
+      "train_objective": -11.940520544762503,
+      "maps_seen": 7200,
+      "seconds": 67.50510520000535
+    },
+    {
+      "epoch": 19,
+      "train_objective": -11.558557980225274,
+      "maps_seen": 7200,
+      "seconds": 67.51417929999297
+    },
+    {
+      "epoch": 20,
+      "train_objective": -11.075643708555035,
+      "maps_seen": 7200,
+      "seconds": 67.54354280000553
+    },
+    {
+      "epoch": 21,
+      "train_objective": -10.742904512494446,
+      "maps_seen": 7200,
+      "seconds": 67.58046070000273
+    },
+    {
+      "epoch": 22,
+      "train_objective": -12.21421221441468,
+      "maps_seen": 7200,
+      "seconds": 67.5147197000042
+    },
+    {
+      "epoch": 23,
+      "train_objective": -12.676208748049069,
+      "maps_seen": 7200,
+      "seconds": 67.59903009999834
+    },
+    {
+      "epoch": 24,
+      "train_objective": -11.972603592936093,
+      "maps_seen": 7200,
+      "seconds": 67.43076879999717
+    },
+    {
+      "epoch": 25,
+      "train_objective": -11.648850447044808,
+      "maps_seen": 7200,
+      "seconds": 67.55197120000958
+    }
+  ],
+  "source_hashes": {
+    "config.json": "c37990a0d4dfc4ce619430c5bac0baca1301caf06c079b15cf740a0ae6145d4e",
+    "experiment.py": "40bd661d170f1b6c02d82f52f5b4dfdbb10e5edd4d1793a5fd917c1d8b5e2519",
+    "normalization.json": "8e0d266e304716295aa1c78ea180708fdfe33715a17a9b01f596c2e6daef2e90",
+    "split_audit.json": "fc30cc402cc3f575c4c0f14cc8090939f00ec5cb3318183c484a45a5f7a175bb",
+    "selection.json": "65ddff655d1dd9570446b8a0cfca45f1824a124fe4eeb36651022d5edab9cc22",
+    "upstream_provenance.json": "9eb5e5cefd822d4747d6e0885c1a15f427df243273072871e7b3df07c8824730",
+    "checkpoints\\local_final.pt": "a25849c993b78201ae85417dccb4f1350c60de3b1bd17498d088d36b9453318b",
+    "sources\\local_architecture.py": "38e9d343986761a02026f1f30d628342705533b415ad825a85003e95667e2028",
+    "upstream\\architecture.py": "932d1906cf4645f86c8503ab22c78be4d91752f6e9d256aac7a7752fb2efe4f5"
+  },
+  "checkpoint_sha256": "22f3a047ce2d920fac4420107658737d3f7445b3df238d11914ab73e3cd03654",
+  "configuration": {
+    "level": 3,
+    "field": "Mtot",
+    "suite": "IllustrisTNG",
+    "simulation_set": "LH",
+    "redshift": "0.00",
+    "seed": 42,
+    "validation_fold": 5,
+    "epochs": 25,
+    "refit_rule": "25 epochs on all five development folds, retain last epoch (existing repository protocol)",
+    "trial_count": 1,
+    "reference": {
+      "architecture": "o3_err",
+      "hidden": 6,
+      "dropout": 0.2,
+      "batch_size": 32,
+      "lr": 0.0003,
+      "min_lr": 1e-09,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "cycle_steps_up": 500,
+      "cycle_steps_down": 500,
+      "augmentation": "one uniformly sampled D4 rotation/reflection per training map per epoch",
+      "validation_augmentation": "none",
+      "smoothing_pixels": 0,
+      "monopole": true,
+      "precision": "float32"
+    },
+    "local_selection": {
+      "sources": [
+        "results_level3_alen.json",
+        "results_level3_danial.json"
+      ],
+      "rule": "minimum saved level-3 fold-5 unscaled two-target validation MSE across established tagged clean searches; lexical model-name tie break",
+      "excluded": "shared results_level3.json is a distinct historical run, excluded consistently with final_train_cnn.py and reports/v1/report.tex",
+      "checkpoint": "checkpoints/final/model_16_5_level3.pt"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261210,
+      "unit": "simulation_id",
+      "confidence": 0.95
+    },
+    "metric_unit": "individual original maps, without test-time augmentation",
+    "published_checkpoint": "omitted: no non-overlap provenance for this split",
+    "transfer": "optional; no SIMBA download in primary run"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "state": "not_run",
+  "optional": true,
+  "blocker": "Matching SIMBA LH Mtot z=0 maps, labels and initial-condition provenance are not available locally; no SIMBA download requested for primary comparison.",
+  "next_command": "python -u -m compare_with_reference.transfer --maps compare_with_reference/transfer_inputs/Maps_Mtot_SIMBA_LH_z=0.00.npy --params compare_with_reference/transfer_inputs/params_LH_SIMBA.txt --provenance compare_with_reference/transfer_inputs/provenance.json"
+}

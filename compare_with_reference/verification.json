@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "verified_utc": "2026-12-10T14:18:10.597512+00:00",
+  "checks": [
+    "protocol and final checkpoint hashes",
+    "test evaluation after settings lock",
+    "all split metadata and release hashes",
+    "exact prediction IDs/labels/configuration",
+    "reference mean/std output decoding",
+    "independently recomputed point metrics",
+    "all 10000 bootstrap draws reproduced from recorded seed",
+    "64 cluster resamples independently expanded to rows",
+    "paired differences and all 95% confidence intervals"
+  ],
+  "metrics_sha256": "53c4ad47469a91033ddeafc43986d79764fc19768e341b14c4e213cb3801abdd",
+  "predictions_sha256": "301c4f7eda469bbe950640889d30ff4228308ddd68daf96d7e0db9455bba8a7e"
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "created_utc": "2026-12-10T13:24:47.213484+00:00",
+  "scientific_results": false,
+  "input_shape": [
+    32,
+    1,
+    256,
+    256
+  ],
+  "output_shape": [
+    32,
+    12
+  ],
+  "mean_columns": [
+    0,
+    1
+  ],
+  "std_columns": [
+    6,
+    7
+  ],
+  "target_order": [
+    "Omega_m",
+    "sigma_8"
+  ],
+  "target_scale_roundtrip": true,
+  "checkpoint_roundtrip": "bit exact",
+  "backward_steps": 3,
+  "finite_gradients": true,
+  "paired_cluster_bootstrap_fixture": true,
+  "step_seconds": [
+    1.2729461999988416,
+    0.2972462999969139,
+    0.2918567000015173
+  ],
+  "gpu_peak_allocated_bytes": 1431735296,
+  "note": "Development maps used only for software/resource checks; no smoke metrics are scientific scores"
+}

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-10T13:23:57.097239+00:00",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "torch": "2.13.0+cu126",
+  "numpy": "2.4.3",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 2050",
+  "cuda_runtime": "12.6",
+  "gpu_memory_bytes": 4294443008
+}

@@ -1,0 +1,344 @@
+{
+  "created_utc": "2026-12-10T13:49:16.963217+00:00",
+  "stage": "development",
+  "epochs": 25,
+  "history": [
+    {
+      "epoch": 1,
+      "train_objective": 7.057798861764255,
+      "maps_seen": 5760,
+      "validation_objective": 1.7165833028314301,
+      "validation_mse_original": [
+        0.0868753200566698,
+        0.07828188101628393
+      ],
+      "seconds": 62.684320400003344
+    },
+    {
+      "epoch": 2,
+      "train_objective": 3.455924195846566,
+      "maps_seen": 5760,
+      "validation_objective": -0.6088353435814882,
+      "validation_mse_original": [
+        0.03891367853423986,
+        0.06394680044227571
+      ],
+      "seconds": 57.552283799996076
+    },
+    {
+      "epoch": 3,
+      "train_objective": 0.15060687648646087,
+      "maps_seen": 5760,
+      "validation_objective": -7.484605834026711,
+      "validation_mse_original": [
+        0.0070833312463428584,
+        0.010963072388263707
+      ],
+      "seconds": 57.39712189999409
+    },
+    {
+      "epoch": 4,
+      "train_objective": -5.059087963949532,
+      "maps_seen": 5760,
+      "validation_objective": -7.892062033710617,
+      "validation_mse_original": [
+        0.007050610672949072,
+        0.00853173080677978
+      ],
+      "seconds": 57.40568130000611
+    },
+    {
+      "epoch": 5,
+      "train_objective": -7.0852596880243235,
+      "maps_seen": 5760,
+      "validation_objective": -8.162332532012211,
+      "validation_mse_original": [
+        0.004691968844922777,
+        0.01038316072506522
+      ],
+      "seconds": 57.19898180000018
+    },
+    {
+      "epoch": 6,
+      "train_objective": -7.765129763708156,
+      "maps_seen": 5760,
+      "validation_objective": -8.841885025509757,
+      "validation_mse_original": [
+        0.004550225113670114,
+        0.006624609682697343
+      ],
+      "seconds": 57.425498399999924
+    },
+    {
+      "epoch": 7,
+      "train_objective": -7.7566045432887485,
+      "maps_seen": 5760,
+      "validation_objective": -8.436060000632748,
+      "validation_mse_original": [
+        0.004951343932291183,
+        0.008638220372279425
+      ],
+      "seconds": 57.35252529999707
+    },
+    {
+      "epoch": 8,
+      "train_objective": -7.459314469693949,
+      "maps_seen": 5760,
+      "validation_objective": -8.659276212097959,
+      "validation_mse_original": [
+        0.005346190743117584,
+        0.0066724422873787725
+      ],
+      "seconds": 57.251548100000946
+    },
+    {
+      "epoch": 9,
+      "train_objective": -7.770050980284702,
+      "maps_seen": 5760,
+      "validation_objective": -9.37825135496657,
+      "validation_mse_original": [
+        0.0037659198174651376,
+        0.006948695273989626
+      ],
+      "seconds": 57.295325400002184
+    },
+    {
+      "epoch": 10,
+      "train_objective": -8.793787744772562,
+      "maps_seen": 5760,
+      "validation_objective": -10.266079955569992,
+      "validation_mse_original": [
+        0.0024996701213950267,
+        0.00494947307985775
+      ],
+      "seconds": 57.41571589999512
+    },
+    {
+      "epoch": 11,
+      "train_objective": -9.68358034176942,
+      "maps_seen": 5760,
+      "validation_objective": -10.898453995359585,
+      "validation_mse_original": [
+        0.0019448780218889374,
+        0.003493173322540386
+      ],
+      "seconds": 57.15373840000393
+    },
+    {
+      "epoch": 12,
+      "train_objective": -9.886960424715078,
+      "maps_seen": 5760,
+      "validation_objective": -10.363500483763886,
+      "validation_mse_original": [
+        0.002617029413757272,
+        0.004211208210722846
+      ],
+      "seconds": 57.198566899998696
+    },
+    {
+      "epoch": 13,
+      "train_objective": -9.6220151354178,
+      "maps_seen": 5760,
+      "validation_objective": -8.524382791395713,
+      "validation_mse_original": [
+        0.0028384651700529323,
+        0.017441590431578665
+      ],
+      "seconds": 57.35501120000117
+    },
+    {
+      "epoch": 14,
+      "train_objective": -8.798739914107681,
+      "maps_seen": 5760,
+      "validation_objective": -10.123746090311885,
+      "validation_mse_original": [
+        0.00487047763941784,
+        0.003169277226009284
+      ],
+      "seconds": 57.32797330000176
+    },
+    {
+      "epoch": 15,
+      "train_objective": -9.582825060633677,
+      "maps_seen": 5760,
+      "validation_objective": -9.417810933061805,
+      "validation_mse_original": [
+        0.005399129566938232,
+        0.0043588865539430826
+      ],
+      "seconds": 57.41899989999365
+    },
+    {
+      "epoch": 16,
+      "train_objective": -10.619925304664912,
+      "maps_seen": 5760,
+      "validation_objective": -11.360303331414286,
+      "validation_mse_original": [
+        0.0024401658805260807,
+        0.0023751740873739664
+      ],
+      "seconds": 57.46817849999934
+    },
+    {
+      "epoch": 17,
+      "train_objective": -11.04188238700118,
+      "maps_seen": 5760,
+      "validation_objective": -11.350592732555274,
+      "validation_mse_original": [
+        0.0024460201495693163,
+        0.0022637003391097073
+      ],
+      "seconds": 57.33156400000007
+    },
+    {
+      "epoch": 18,
+      "train_objective": -10.944004386267391,
+      "maps_seen": 5760,
+      "validation_objective": -9.793696594787562,
+      "validation_mse_original": [
+        0.0044785188405271,
+        0.0034157056319758287
+      ],
+      "seconds": 57.10139260000142
+    },
+    {
+      "epoch": 19,
+      "train_objective": -10.310866907018022,
+      "maps_seen": 5760,
+      "validation_objective": -11.441802939544019,
+      "validation_mse_original": [
+        0.001523637717673312,
+        0.003737403903195045
+      ],
+      "seconds": 57.282577899997705
+    },
+    {
+      "epoch": 20,
+      "train_objective": -10.286821753835277,
+      "maps_seen": 5760,
+      "validation_objective": -10.41601752623051,
+      "validation_mse_original": [
+        0.0036456507852039607,
+        0.003058800331517068
+      ],
+      "seconds": 57.40255870000692
+    },
+    {
+      "epoch": 21,
+      "train_objective": -10.924365118092899,
+      "maps_seen": 5760,
+      "validation_objective": -11.202916957055429,
+      "validation_mse_original": [
+        0.00200714160357672,
+        0.0030338961773616244
+      ],
+      "seconds": 57.288909399998374
+    },
+    {
+      "epoch": 22,
+      "train_objective": -11.567392985179723,
+      "maps_seen": 5760,
+      "validation_objective": -12.122251332372553,
+      "validation_mse_original": [
+        0.0015586814297673857,
+        0.001902017121904935
+      ],
+      "seconds": 57.58882210000593
+    },
+    {
+      "epoch": 23,
+      "train_objective": -11.923154828383089,
+      "maps_seen": 5760,
+      "validation_objective": -12.15353539842468,
+      "validation_mse_original": [
+        0.001041563132153842,
+        0.002679172308453422
+      ],
+      "seconds": 57.490981900002225
+    },
+    {
+      "epoch": 24,
+      "train_objective": -11.597144326052554,
+      "maps_seen": 5760,
+      "validation_objective": -11.203503019386929,
+      "validation_mse_original": [
+        0.001301426133224815,
+        0.004583379751279674
+      ],
+      "seconds": 57.179546200000914
+    },
+    {
+      "epoch": 25,
+      "train_objective": -11.113737176744856,
+      "maps_seen": 5760,
+      "validation_objective": -7.309285241654138,
+      "validation_mse_original": [
+        0.012004943728594284,
+        0.007262197757296357
+      ],
+      "seconds": 57.122125800000504
+    }
+  ],
+  "source_hashes": {
+    "config.json": "c37990a0d4dfc4ce619430c5bac0baca1301caf06c079b15cf740a0ae6145d4e",
+    "experiment.py": "40bd661d170f1b6c02d82f52f5b4dfdbb10e5edd4d1793a5fd917c1d8b5e2519",
+    "normalization.json": "8e0d266e304716295aa1c78ea180708fdfe33715a17a9b01f596c2e6daef2e90",
+    "split_audit.json": "fc30cc402cc3f575c4c0f14cc8090939f00ec5cb3318183c484a45a5f7a175bb",
+    "selection.json": "65ddff655d1dd9570446b8a0cfca45f1824a124fe4eeb36651022d5edab9cc22",
+    "upstream_provenance.json": "9eb5e5cefd822d4747d6e0885c1a15f427df243273072871e7b3df07c8824730",
+    "checkpoints\\local_final.pt": "a25849c993b78201ae85417dccb4f1350c60de3b1bd17498d088d36b9453318b",
+    "sources\\local_architecture.py": "38e9d343986761a02026f1f30d628342705533b415ad825a85003e95667e2028",
+    "upstream\\architecture.py": "932d1906cf4645f86c8503ab22c78be4d91752f6e9d256aac7a7752fb2efe4f5"
+  },
+  "checkpoint_sha256": "ee1d2a55b45d4647961427463bc3251ad8be6cfc444bae8e9aa039d355df2bad",
+  "configuration": {
+    "level": 3,
+    "field": "Mtot",
+    "suite": "IllustrisTNG",
+    "simulation_set": "LH",
+    "redshift": "0.00",
+    "seed": 42,
+    "validation_fold": 5,
+    "epochs": 25,
+    "refit_rule": "25 epochs on all five development folds, retain last epoch (existing repository protocol)",
+    "trial_count": 1,
+    "reference": {
+      "architecture": "o3_err",
+      "hidden": 6,
+      "dropout": 0.2,
+      "batch_size": 32,
+      "lr": 0.0003,
+      "min_lr": 1e-09,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "cycle_steps_up": 500,
+      "cycle_steps_down": 500,
+      "augmentation": "one uniformly sampled D4 rotation/reflection per training map per epoch",
+      "validation_augmentation": "none",
+      "smoothing_pixels": 0,
+      "monopole": true,
+      "precision": "float32"
+    },
+    "local_selection": {
+      "sources": [
+        "results_level3_alen.json",
+        "results_level3_danial.json"
+      ],
+      "rule": "minimum saved level-3 fold-5 unscaled two-target validation MSE across established tagged clean searches; lexical model-name tie break",
+      "excluded": "shared results_level3.json is a distinct historical run, excluded consistently with final_train_cnn.py and reports/v1/report.tex",
+      "checkpoint": "checkpoints/final/model_16_5_level3.pt"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261210,
+      "unit": "simulation_id",
+      "confidence": 0.95
+    },
+    "metric_unit": "individual original maps, without test-time augmentation",
+    "published_checkpoint": "omitted: no non-overlap provenance for this split",
+    "transfer": "optional; no SIMBA download in primary run"
+  }
+}

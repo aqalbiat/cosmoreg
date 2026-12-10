@@ -1,0 +1,15 @@
+{
+  "suite": "SIMBA",
+  "simulation_set": "LH",
+  "field": "Mtot",
+  "redshift": "0.00",
+  "maps_per_simulation": 15,
+  "maps_sha256": "REPLACE_WITH_VERIFIED_SHA256",
+  "params_sha256": "REPLACE_WITH_VERIFIED_SHA256",
+  "source_maps_url": "REPLACE_WITH_SOURCE_URL",
+  "source_params_url": "REPLACE_WITH_SOURCE_URL",
+  "initial_conditions_status": "unknown",
+  "initial_conditions_evidence": "Supply a source supporting matched, disjoint, or unchecked realization status.",
+  "matching_complete": false,
+  "simba_to_tng_realizations": {}
+}

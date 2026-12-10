@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "Exact released two-parameter moment objective against independent NumPy calculation",
+    "Unused parameter heads do not enter the objective",
+    "Mtot uses direct log10 density",
+    "Means and std heads use their correct fixed-prior inverse scaling"
+  ],
+  "torch_loss": -2.4878838062286377,
+  "numpy_loss": -2.4878838062286377
+}
