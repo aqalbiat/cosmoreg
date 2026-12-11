@@ -1,0 +1,7 @@
+.tools/
+__pycache__/
+*.aux
+*.out
+*.log
+build/
+build-pass*.txt

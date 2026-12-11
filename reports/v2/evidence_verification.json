@@ -1,0 +1,262 @@
+{
+  "passed": true,
+  "comparisons": 32,
+  "checks": [
+    {
+      "mode": "delta_linear",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.10517228106876841,
+      "saved": 0.10517228106876841
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.08488632321771648,
+      "saved": 0.08488632321771648
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.1129084778129645,
+      "saved": 0.1129084778129645
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.09105402837196985,
+      "saved": 0.09105402837196985
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.08924120260010107,
+      "saved": 0.08924120183088341
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.07404534038984115,
+      "saved": 0.07404534090310336
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.09704142129783423,
+      "saved": 0.0970414222315774
+    },
+    {
+      "mode": "delta_linear",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.07980179273419911,
+      "saved": 0.0798017919063568
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.06589755183227483,
+      "saved": 0.06589755183227483
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.050818232749071386,
+      "saved": 0.050818232749071386
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.06716068435246786,
+      "saved": 0.06716068435246786
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.05401675138208601,
+      "saved": 0.05401675138208601
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.05255154550528023,
+      "saved": 0.052551546707647695
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.04051198919200235,
+      "saved": 0.04051199158032735
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.0430422708801457,
+      "saved": 0.043042268859671357
+    },
+    {
+      "mode": "log_field",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.03651641759607527,
+      "saved": 0.03651641954978307
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.07066946514405618,
+      "saved": 0.07066946514405618
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.05507138200518158,
+      "saved": 0.05507138200518158
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.1685321331816576,
+      "saved": 0.1685321331816576
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.14915524433056512,
+      "saved": 0.14915524433056512
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.060948945964326776,
+      "saved": 0.06094894392374574
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.04878136274301343,
+      "saved": 0.04878136242429416
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.15774821317290239,
+      "saved": 0.15774820605093368
+    },
+    {
+      "mode": "delta_linear_orig",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.1470268341898918,
+      "saved": 0.14702682892481486
+    },
+    {
+      "mode": "original",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.027573129026895286,
+      "saved": 0.027573129026895286
+    },
+    {
+      "mode": "original",
+      "unit": "per_map",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.022096757222380903,
+      "saved": 0.022096757222380903
+    },
+    {
+      "mode": "original",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.05482961525374827,
+      "saved": 0.05482961525374827
+    },
+    {
+      "mode": "original",
+      "unit": "per_map",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.04843643506368001,
+      "saved": 0.04843643506368001
+    },
+    {
+      "mode": "original",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "rmse",
+      "recomputed": 0.022021231256771728,
+      "saved": 0.02202123427955543
+    },
+    {
+      "mode": "original",
+      "unit": "per_simulation",
+      "target": "Omega_m",
+      "metric": "mae",
+      "recomputed": 0.019129087225430542,
+      "saved": 0.019129088831444582
+    },
+    {
+      "mode": "original",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "rmse",
+      "recomputed": 0.05017119440678496,
+      "saved": 0.050171203201686096
+    },
+    {
+      "mode": "original",
+      "unit": "per_simulation",
+      "target": "sigma_8",
+      "metric": "mae",
+      "recomputed": 0.047401453653971345,
+      "saved": 0.04740146249532699
+    }
+  ]
+}

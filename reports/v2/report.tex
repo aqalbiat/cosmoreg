@@ -1,0 +1,272 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Om}{\Omega_m}
+\newcommand{\sig}{\sigma_8}
+\newcommand{\fig}[4]{\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/#1}\caption{#2}\label{#3}#4\end{figure}}
+\begin{document}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Cosmological Parameter Inference from Simulated Matter Density Fields}
+\author{\IEEEauthorblockN{Aman, Meirzhan, Darkhan, Danial, Alen, and Yeradil}
+\IEEEauthorblockA{CSCI 494 Project Team\\Cosmoreg --- Final Report, Version 2}}
+\maketitle
+\begin{abstract}
+We compare power-spectrum Ridge regression and multilayer perceptrons (MLPs), convolutional neural networks (CNNs), and autoencoder features for estimating $\Om$ and $\sig$ from CAMELS IllustrisTNG matter-density maps. All maps from a simulation remain together in development or test partitions. On the clean level-3 test set, the saved CNN-10 and CNN-16 runs achieve per-map RMSE of $(0.0211,0.0304)$ and $(0.0192,0.0324)$, respectively, compared with $(0.0925,0.1000)$ for spectral Ridge. Changing spectral resolution from 10 to 90 bins has little effect on Ridge; reconstruction-trained autoencoder codes provide almost no cross-validation gain over a mean predictor. Matched noisy-training/noisy-test experiments show deterioration with stronger noise. Phase randomization reveals a substantial dependence of $\Om$ inference on spatial structure, while randomized log fields retain useful $\sig$ information. A separately trained CAMELS reference pipeline is also compared on aligned held-out maps. This report consolidates saved experiments; no models were retrained for its preparation.
+\end{abstract}
+\begin{IEEEkeywords}
+Cosmological inference, CAMELS, power spectrum, Ridge regression, convolutional neural networks, phase randomization.
+\end{IEEEkeywords}
+
+\section{Introduction}
+The matter-density fraction $\Om$ and fluctuation amplitude $\sig$ describe complementary aspects of cosmology. Here $\sig$ denotes the linear fluctuation amplitude on the conventional $8\,h^{-1}\,\mathrm{Mpc}$ scale. We investigate whether these parameters can be predicted from simulated projected matter fields, and how much information is retained by a radially averaged power spectrum compared with full spatial maps.
+
+The report follows the contributor-oriented structure of the supplied \texttt{final\_report\_v2\_1.pdf}: power-spectrum preparation, noise experiments, CNNs, MLPs, Ridge, autoencoders, and reporting improvements. Dataset and evaluation definitions precede those sections so their results can be compared consistently. Phase randomization extends the discussion of information beyond spectral summaries.
+
+\textbf{Code and data.} Project code is available at \href{https://github.com/aqalbiat/cosmoreg}{github.com/aqalbiat/cosmoreg}. The contributor-provided \href{https://drive.google.com/drive/folders/1hDsN-rlNSmppnoENK3Agqcwlt02ySRH9}{Google Drive folder} contains the uploaded split data and power-spectrum products. These are the supplied sharing destinations; their access permissions were not verified during preparation. Local evidence files and hashes accompany the report.
+
+\section{Dataset and Evaluation Protocol}
+\subsection{Maps, targets, and grouped splits}
+The configured CAMELS input is the IllustrisTNG Latin-hypercube total-matter field at $z=0$: 1,000 simulations, each represented by 15 maps of $256\times256$ pixels~\cite{camels,cmd}. The box side is $25\,h^{-1}\,\mathrm{Mpc}$. Labels are ordered $[\Om,\sig]$; astrophysical feedback parameters vary across the simulations but are not prediction targets here.
+
+Simulation IDs are shuffled with seed 42 and divided into three \emph{disjoint} dataset levels. Every simulation's 15 maps remain in one group. Each level has five development folds and a separate test group, as shown in Table~\ref{tab:splits}. The levels are not nested learning-curve samples. Consequently, a change in error across levels can reflect both sample size and a different collection of simulations.
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Simulation-grouped data partitions. Map counts equal 15 times simulation counts.}\label{tab:splits}
+\begin{tabular}{lrrr}\toprule
+ & Level 1 & Level 2 & Level 3\\\midrule
+Total simulations & 67 & 333 & 600\\
+Development simulations & 54 & 266 & 480\\
+Test simulations & 13 & 67 & 120\\
+Development maps & 810 & 3,990 & 7,200\\
+Test maps & 195 & 1,005 & 1,800\\
+Fold simulations & 11/11/11/11/10 & 54/53/53/53/53 & 96 each\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Selection and metrics}
+Ridge and the spectral-bin and autoencoder studies rotate through five development folds. CNN architecture screening trains on folds 1--4 and validates on fold 5. Learned input and target scaling uses training data only. Final fits use all five development folds after settings have been chosen. Test scores do not determine model selection.
+
+For target $t$, map errors are
+\begin{align}
+\mathrm{MAE}_t &= n^{-1}\sum_{i=1}^n|\hat y_{it}-y_{it}|,\\
+\mathrm{RMSE}_t &= \sqrt{n^{-1}\sum_{i=1}^n(\hat y_{it}-y_{it})^2}.
+\end{align}
+For simulation metrics, we first average predictions across the 15 maps of each simulation, then compute errors against its label. Averaging individual map errors is a different operation. All reported MAE and RMSE values use original parameter units. The baseline always predicts the relevant development-set target mean. Maps within a simulation are correlated; 1,800 maps do not constitute 1,800 independent simulations.
+
+\section{Power-Spectrum Data --- Aman}
+Power spectra compress spatial maps into rotationally averaged Fourier amplitudes. Following the supplied report, preprocessing has four stages. First compute the map mean and density contrast,
+\begin{equation}
+\bar\rho=\frac{1}{N^2}\sum_{i,j}\rho_{ij},\qquad
+\delta_{ij}=\frac{\rho_{ij}-\bar\rho}{\bar\rho},\quad N=256.
+\end{equation}
+Next take the unnormalized discrete Fourier transform $F=\mathrm{FFT}_2(\delta)$. The implementation uses the full-FFT modal-power normalization
+\begin{equation}
+Q(\mathbf k)=\frac{L^2}{N^4}|F(\mathbf k)|^2,
+\qquad P_b=\frac{1}{M_b}\sum_{\mathbf k\in B_b}Q(\mathbf k).
+\end{equation}
+Here $M_b$ is the number of Fourier pixels in bin $B_b$, and $|F|^2$ is the sum of squared real and imaginary parts. The zero-frequency mode is excluded. Uniform radial bin edges span $2\pi/L$ to the axis Nyquist frequency $\pi N/L$, with $L=25\,h^{-1}\,\mathrm{Mpc}$. Frequencies have units $h\,\mathrm{Mpc}^{-1}$ and projected power has units $(h^{-1}\,\mathrm{Mpc})^2$.
+
+Figure~\ref{fig:power} illustrates radial averaging. The standard export has 50 bins, with 10, 30, 70, and 90-bin variants used in the resolution study. Saved log features are $\log_{10}(\max(P,10^{-30}))$. Spectra are computed from raw density contrast before CNN log-density preprocessing. A power spectrum retains two-point amplitude information but discards Fourier phases and angular information through radial averaging.
+\fig{power_pipeline.pdf}{Schematic of the spectral pipeline and a radial bin spanning Fourier mode radii 5--6. This diagram is explanatory, not a measured spectrum.}{fig:power}{}
+
+\section{Noise Experiments --- Yeradil}
+\subsection{Corruption and comparison design}
+Gaussian corruption is applied to each raw map $m$:
+\begin{equation}
+\tilde\rho_m(\mathbf x)=\max\{0,\rho_m(\mathbf x)+\alpha s_m\epsilon_m(\mathbf x)\},
+\end{equation}
+where $s_m$ is the raw map's spatial standard deviation and $\epsilon_m\sim\mathcal N(0,1)$. Strengths $\alpha=0.01$ and $0.05$ scale the perturbation relative to each map's variability. Shapes, float32 representation, and cosmological labels are preserved.
+
+The generator corrupts both development and test leaves. Models trained at 1\% noise are tested at 1\% noise; the same applies at 5\%. Group 1 contains shortlisted 4--10-step CNNs and Group 2 contains shortlisted 12--16-step CNNs. Reported group values average the metrics of five separate models, rather than averaging predictions to construct an ensemble.
+
+\begin{table}[t]\centering\small
+\caption{Level-3 noisy-test group means. Each pair is $(\Om,\sig)$; these are individual-model metric averages.}\label{tab:noise}
+\begin{tabular}{lccc}\toprule
+Group & Noise & MAE & RMSE\\\midrule
+1 & 1\% & (.04809,.06027) & (.06064,.07518)\\
+2 & 1\% & (.04001,.05381) & (.05139,.06841)\\
+1 & 5\% & (.05066,.06396) & (.06364,.08012)\\
+2 & 5\% & (.04852,.06390) & (.06152,.08034)\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{noise.png}{Saved Gaussian-noise comparison. Group averages describe separately scored shortlisted models on matched corrupted inputs.}{fig:noise}{}
+
+Group 2 performs better at 1\% noise, but its advantage mostly disappears at 5\%. Errors generally increase at the stronger corruption (Table~\ref{tab:noise}). These checkpoints and training histories differ from the final clean CNN fits, so the table does not establish an improvement from noise augmentation on a common clean test.
+
+\subsection{Limitations}
+The generator restarts the same seed for every leaf, potentially repeating noise patterns in equally shaped arrays. Clean manifests were copied without recording the corruption settings. These experiments assess matched noisy training and testing; they do not test a clean-trained model under unexpected corruption. Independent noise streams, recorded provenance, and a shared clean/noisy test protocol would make a follow-up comparison easier to interpret.
+
+\section{CNNs --- Danial and Alen}
+\subsection{Smaller networks --- Danial}
+Danial implemented the 4, 6, 8, and 10-step families, with five variants per family (20 candidates). The step count includes convolution, normalization, activation, and pooling operations; it is not a convolution count. The selected smaller model, \texttt{model\_10\_5}, has three $3\times3$ convolution blocks with 64, 128, and 256 channels and LeakyReLU activations. The first two blocks use $4\times4$ max pooling. Adaptive average pooling produces a $2\times2$ representation, followed by a $1024\to2$ linear head.
+
+Its clean level-3 per-map RMSE is $(0.0211,0.0304)$, decreasing to $(0.0111,0.0161)$ after simulation averaging. It has the lower saved $\sig$ error of the two principal clean CNNs (Fig.~\ref{fig:models}).
+
+\subsection{Larger networks --- Alen}
+Alen implemented six variants each for the 12- and 14-step families and eight for the 16-step family, also totaling 20 candidates. The selected \texttt{model\_16\_5} uses five convolutions with output channels $(32,64,128,128,128)$ and kernel sizes $(5,5,7,3,3)$. Its remaining operations include two batch normalizations, four LeakyReLUs, two $4\times4$ max pools, adaptive average pooling to $2\times2$, and a $512\to32\to2$ head.
+
+Its saved clean per-map RMSE is $(0.0192,0.0324)$ and simulation RMSE is $(0.0106,0.0245)$. It yields the lower $\Om$ error, while additional depth alone does not improve both targets. The comparison figure explicitly identifies both contributors.
+
+\subsection{Training and selection}
+Both families use $\log_{10}(\max(\rho,10^{-5}))$ inputs and training-only global normalization. Screening minimizes the mean MSE across unscaled targets, using AdamW with learning rate $3\times10^{-4}$, weight decay $10^{-4}$, batch size 32, gradient clipping at norm 1, and cosine annealing toward $10^{-5}$ over 25 epochs. The minimum-validation-MSE checkpoint is retained during screening. Tagged searches shortlist roughly 20 to 10 to 5 models per contributor group across levels; saved leaderboards include separate historical runs and ties, so they should not be pooled into one search.
+
+The principal winners are refitted for 25 epochs on all 7,200 level-3 development maps. Final checkpoint metadata includes preprocessing statistics and training identities. Test identities are disjoint from training. Figure~\ref{fig:cnnsearch} summarizes saved validation evidence; Fig.~\ref{fig:models} compares final clean tests. Validation losses and held-out tests serve different purposes and are not interchangeable.
+\fig{cnn_validation.pdf}{Saved CNN validation summary across dataset levels and architecture families. Screening losses precede the all-development final fits.}{fig:cnnsearch}{}
+\fig{model_comparison.pdf}{Clean level-3 per-map RMSE for the principal spectral models, Danial's smaller CNN, Alen's larger CNN, and the CV-selected autoencoder pipeline. Values combine saved runs, not new training.}{fig:models}{}
+
+\section{MLP Experiments --- Darkhan}
+MLPs predict both targets from log-power features. The bin-count study varies input width across 10, 30, 70, and 90 bins, retaining the original 50-bin models as references. Levels 1 and 3 use hidden widths $(64,32)$ and level 2 uses $(32,16)$, with ReLU activations. Features and targets are standardized using training folds only.
+
+Each new bin count rotates across five validation folds, trains up to 20 epochs using AdamW and standardized-target MSE, and records the epoch with minimum validation loss. A fresh final model trains on all development folds for the median best epoch. All 12 new final models were saved before held-out evaluation. Simulation metrics average the 15 predictions before computing errors.
+
+\begin{table}[t]\centering\small
+\caption{Original 50-bin MLP test RMSE, in original units. Pairs denote $(\Om,\sig)$.}\label{tab:mlp}
+\begin{tabular}{lcc}\toprule
+Level & Per map & Per simulation\\\midrule
+1 & (.1259,.1083) & (.1203,.1017)\\
+2 & (.0843,.0957) & (.0760,.0857)\\
+3 & (.0896,.0973) & (.0809,.0866)\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{mlp_bins.png}{Saved MLP spectral-resolution study across levels, including the 50-bin reference. Simulation metrics average predictions within each simulation.}{fig:mlpbins}{}
+
+The original level-3 MLP modestly improves over spectral Ridge: map RMSE falls from $(0.0925,0.1000)$ to $(0.0896,0.0973)$. At level 1, $\sig$ RMSE of 0.1083 slightly exceeds the 0.1054 mean baseline; only 13 independent test simulations are available. The bin study (Fig.~\ref{fig:mlpbins}) documents sensitivity to spectral resolution without choosing a bin count from test errors. Standardized MLP losses cannot be compared numerically with the original-target CNN training losses.
+
+\section{Ridge Regression --- Meirzhan}
+Ridge is the regularized linear spectral baseline:
+\begin{equation}
+\hat\beta_t=\arg\min_{\beta_t}\|y_t-X\beta_t\|_2^2+\alpha_t\|\beta_t\|_2^2.
+\end{equation}
+Each spectral bin is log transformed and standardized with training-fitted statistics. Five-fold cross-validation chooses $\alpha_t$ separately for each target from 41 logarithmically spaced values between $10^{-6}$ and $10^4$. The final model uses all development folds and is evaluated on the held-out test group.
+
+The level-3 map RMSE is $(0.0925,0.1000)$, compared with $(0.1198,0.1124)$ for the development-mean baseline. Simulation averaging reduces it to $(0.0827,0.0940)$. At level 1, $\sig$ error is slightly worse than baseline (approximately 0.107 versus 0.105). Cross-validation curves are relatively flat (Fig.~\ref{fig:ridgecv}); their shape and the modest MLP improvement suggest limitations in the representation/model combination. They do not prove that all usable cosmological information is absent from spectra.
+\fig{ridge_cv.png}{Saved Ridge cross-validation curves for the original spectral baseline. Regularization is selected on development folds separately for each target.}{fig:ridgecv}{}
+
+\subsection{Spectral-resolution study}
+The same Ridge protocol was repeated with $D\in\{10,30,50,70,90\}$ radial bins, preserving map identities, labels, simulation partitions, and the alpha grid. The 50-bin rerun reproduces the original result. At level 3, changing $D$ barely changes test errors (Table~\ref{tab:ridgebins} and Fig.~\ref{fig:ridgebins}). Thirty bins already match higher-resolution summaries closely. The selected regularization grows with $D$, consistent with added correlated features. This supports a practical compact spectral summary for this pipeline; a general claim that no nonlinear spectral predictor can improve is unwarranted.
+\begin{table}[t]\centering\small
+\caption{Level-3 Ridge RMSE by radial bin count. Columns show per-map and per-simulation pairs $(\Om,\sig)$.}\label{tab:ridgebins}
+\begin{tabular}{rcc}\toprule
+$D$ & Per map & Per simulation\\\midrule
+10 & (.0935,.1003) & (.0841,.0944)\\
+30 & (.0926,.1000) & (.0829,.0940)\\
+50 & (.0925,.1000) & (.0827,.0940)\\
+70 & (.0926,.1000) & (.0827,.0940)\\
+90 & (.0926,.1000) & (.0829,.0941)\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{ridge_bins.png}{Saved Ridge bin-count experiment. Additional radial bins produce little change in held-out error within this model class.}{fig:ridgebins}{}
+
+\section{Autoencoders --- Aman}
+\subsection{Architecture and leakage controls}
+A convolutional autoencoder reconstructs density contrast and supplies a latent code for Ridge. The encoder geometry is
+\begin{equation*}
+1\!\times\!256^2\to8\!\times\!128^2\to16\!\times\!64^2\to32\!\times\!32^2\to32\!\times\!16^2,
+\end{equation*}
+followed by flattening to 8,192 features and a linear $8192\to D$ bottleneck. Encoder convolutions have $3\times3$ kernels, stride 2, and padding 1. The decoder projects $D\to8192$, reshapes to $32\times16^2$, then uses nearest-neighbor upsampling and stride-1 $3\times3$ convolutions to reach channels $32,16,8,1$ at spatial sizes $32,64,128,256$. Hidden convolutions use ReLU; the latent code and final reconstruction are linear. Only the two bottleneck dense layers vary with $D\in\{10,30,50,70,90\}$.
+
+For each level, dimension, and held-out development fold, a fresh encoder is fitted using only the other four folds; validation reconstruction supplies early stopping. Frozen codes from that encoder are used for its own Ridge fit and validation. Codes from different fold encoders are never pooled because their coordinate systems can differ. Latent scaling fits training codes only. Alpha minimizes the five-fold mean target MAE after dividing each target's error by its training-fold standard deviation. The final refit uses the median best epoch and exports development/test codes from the same encoder, with IDs and labels preserved.
+
+\subsection{Results and reconstruction diagnostics}
+The saved sweep contains 75 CV encoders and 15 final refits. CV selects $D=90$ at levels 1 and 2 and $D=10$ at level 3. Every selected alpha is 1,000, the upper boundary of the candidate grid. Predictive CV scores remain within 0.4\% of the mean baseline despite improved reconstruction at larger dimensions (Fig.~\ref{fig:aecv}). These small differences do not establish useful predictive improvement.
+
+\begin{table}[t]\centering\scriptsize
+\caption{CV-selected autoencoder + Ridge: held-out per-map errors. Columns are MAE/RMSE for each target.}\label{tab:ae}
+\input{ae_table.tex}
+\end{table}
+\fig{autoencoder_cv.pdf}{Saved autoencoder predictive CV scores by dimension. Small changes around the training-mean baseline do not demonstrate significant cosmological gains.}{fig:aecv}{}
+\fig{autoencoder_reconstruction.pdf}{Fixed illustrative reconstructions from the locked level-3 $D=10$ model. Display colors clip extremes; saved full-map reconstruction RMSE includes every pixel.}{fig:aerecon}{}
+
+The selected level-3 code yields map RMSE $(0.1198,0.1124)$, essentially the mean baseline, and simulation RMSE $(0.1198,0.1123)$. Reconstruction preserves some large-scale appearance but does not ensure a useful linear cosmological code (Fig.~\ref{fig:aerecon}). An unselected $D=70$ final fit has normalized development reconstruction MSE approximately 1 and is retained as a weak-refit diagnostic. Its lower test prediction error does not justify replacing the CV-selected $D=10$ model. All dimensions and diagnostic values remain available in the accompanying metrics CSV.
+
+\section{Reporting Improvements --- Darkhan, Danial, and Aman}
+\subsection{Common model comparison and split clarification}
+The clean comparison uses level-3 held-out maps from 120 simulations. Table~\ref{tab:common} reports both metric granularities; Fig.~\ref{fig:models} identifies the two CNN contributions separately. At the map level, CNN-16 reduces $\Om$ RMSE by about 84\% relative to the mean baseline, while CNN-10 reduces $\sig$ RMSE by about 73\%. These are saved point estimates on one simulation suite.
+
+The grouped split avoids training on another map from a test simulation. For example, level 1 has 67 simulations, of which 54 are distributed as 11/11/11/11/10 across development folds and 13 are held out. The same principle applies at larger levels (Table~\ref{tab:splits}). This corrects the potential impression that the folds comprise independently shuffled maps.
+
+\begin{table}[t]\centering\small
+\caption{Saved common clean level-3 RMSE. Each entry is $(\Om,\sig)$. The historical CNN runs here differ from the new phase experiment.}\label{tab:common}
+\begin{tabular}{lcc}\toprule
+Model & Per map & Per simulation\\\midrule
+Mean baseline & (.1198,.1124) & (.1198,.1124)\\
+Ridge & (.0925,.1000) & (.0827,.0940)\\
+MLP & (.0896,.0973) & (.0809,.0866)\\
+CNN-10 & (.0211,.0304) & (.0111,.0161)\\
+CNN-16 & (.0192,.0324) & (.0106,.0245)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with the CAMELS reference pipeline}
+The official CMD parameter-inference documentation describes a reference architecture and inference workflow~\cite{cmdinference}. The saved local comparison implements \texttt{o3\_err}, with circular convolutions, batch normalization, dropout, and mean/uncertainty outputs. Only the two cosmological heads are supervised; other parameter outputs are not valid estimates here.
+
+Both pipelines are evaluated on the same 1,800 original level-3 maps. The reference is trained with one predeclared trial, seed 42, 25 epochs, batch size 32, hidden multiplier 6, dropout 0.2, and peak learning rate $3\times10^{-4}$. It uses the released mean-and-uncertainty objective, fixed target-prior scaling, cyclic learning rate, and sampled rotations/reflections. Input normalization fits training data only. A fresh all-development refit is scored after settings are locked. Figure~\ref{fig:reftrain} shows its training history.
+
+\begin{table}[t]\centering\small
+\caption{Aligned reference comparison: per-map RMSE with paired simulation-cluster bootstrap 95\% intervals.}\label{tab:reference}
+\begin{tabular}{llc}\toprule
+Pipeline & Target & RMSE [95\% interval]\\\midrule
+Local CNN-16 & $\Om$ & .01923 [.01800,.02046]\\
+Reference & $\Om$ & .03000 [.02773,.03222]\\
+Local CNN-16 & $\sig$ & .03249 [.03026,.03478]\\
+Reference & $\sig$ & .05025 [.04649,.05398]\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{reference_training.pdf}{Saved reference-pipeline training and validation histories. The final all-development refit uses the predeclared duration.}{fig:reftrain}{}
+\fig{reference_errors.pdf}{Saved aligned local/reference error comparison. Bootstrap intervals resample simulations, retaining all 15 maps per sampled simulation.}{fig:referrors}{}
+\fig{reference_predictions.pdf}{Saved true-versus-predicted distributions for both targets and both aligned pipelines.}{fig:refpred}{}
+
+The local pipeline has lower errors in this run (Table~\ref{tab:reference}, Figs.~\ref{fig:referrors}--\ref{fig:refpred}). Reference-minus-local RMSE differences are 0.01077 for $\Om$ and 0.01776 for $\sig$, with paired 95\% intervals [0.00905,0.01250] and [0.01211,0.02331]. The 10,000 bootstrap draws preserve simulation clusters and pairing.
+
+This is a comparison of complete pipelines. Objectives, normalization, augmentation, schedules, and historical tuning budgets differ. The reference run does not reproduce the published 50-trial/200-epoch benchmark, and the local model had a broader historical search. The small difference between the rounded historical CNN-16 error and the aligned re-evaluation is retained rather than silently merged. Test simulations had appeared in earlier repository evaluations but enter no new fitting or selection. Intervals describe test-sample uncertainty conditional on the fitted models, not training-seed variability. No independently verified published checkpoint or cross-suite SIMBA transfer is included.
+
+\section{Phase-Randomization Experiments}
+\subsection{Controlled field transformations}
+Using \texttt{model\_16\_5} at level 3, four saved runs compare original log-density, randomized log-density, original linear density contrast, and randomized linear density contrast. Each fits on all development folds for 25 epochs with seed 42, the same learning-rate and batch-size settings as the CNN protocol, and training-only normalization. Random phases are derived from real Gaussian noise in real-FFT space, preserving Hermitian symmetry and the DC mode. The inverse transform yields real maps.
+
+For a transformed field $f$, randomization replaces Fourier phases while retaining amplitudes:
+\begin{equation}
+\tilde f=\mathcal F^{-1}\{ |\mathcal F(f)|e^{i\phi_{\mathbf k}}\}.
+\end{equation}
+The saved log-field spectrum check covers 16 maps and reports maximum relative error below $10^{-6}$. The preserved spectrum belongs to the field being randomized. In particular, randomizing $\log\rho$ preserves \emph{log-field} power, which is not the raw-density-contrast power used by Ridge. It does not preserve the one-point distribution or filament/halo morphology.
+\fig{phase_visual.png}{Saved phase-randomization visual and spectrum check. Morphology changes while amplitudes in the randomized field's Fourier representation are retained.}{fig:phasevisual}{}
+
+\begin{table}[t]\centering\small
+\caption{Phase experiment RMSE: saved independent fits. Each entry is $(\Om,\sig)$, on 1,800 maps / 120 simulations.}\label{tab:phase}
+\begin{tabular}{lcc}\toprule
+Input & Per map & Per simulation\\\midrule
+Log original & (.02757,.05483) & (.02202,.05017)\\
+Log randomized & (.06590,.06716) & (.05255,.04304)\\
+Contrast original & (.07067,.16853) & (.06095,.15775)\\
+Contrast randomized & (.10517,.11291) & (.08924,.09704)\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{phase_errors.pdf}{Per-map and per-simulation phase-experiment errors. The original-log control is from this experiment, rather than the historical clean CNN leaderboard.}{fig:phaseerrors}{}
+
+\subsection{Interpretation}
+Putting the results together, the two targets behave differently. $\Om$ depends strongly on spatial structure: turning log maps into static makes the CNN more than twice as inaccurate even after averaging across a simulation (RMSE 0.02202 to 0.05255, a factor of 2.39). This supports useful information in morphology or higher-order structure beyond the preserved log-field amplitudes.
+
+For $\sig$, the log transformation is especially valuable in these runs. Spatial structure lowers single-map noise (0.05483 versus 0.06716), but after averaging 15 map predictions, randomized log static actually outperforms unrandomized log maps (0.043 versus 0.050). The comparison is between fitted point predictors and is not evidence that phase destruction creates cosmological information. Correlated map errors, bias, optimization, and the field representation can affect the result. One training seed and no paired uncertainty analysis in this experiment limit its generality. In particular, the linear-contrast controls show that the effect of phase randomization is not uniformly beneficial or harmful across representations.
+
+\section{Discussion and Conclusion}
+Full-map CNNs substantially outperform the tested spectral predictors on the saved clean held-out maps. Ridge changes little with spectral bin count, and a modest MLP yields only a small improvement at the standard resolution. Reconstruction-trained autoencoder codes are nearly uninformative for the selected linear readout despite learning to reconstruct some structure. Their failure is a limitation of this objective, architecture, and readout, rather than proof that learned compression cannot succeed.
+
+Noise experiments expose degradation under matched corruption and motivate independent noise provenance and common evaluation checkpoints. Phase experiments indicate different sensitivities for $\Om$ and $\sig$: morphology is particularly useful for the former, while log-field amplitude information and simulation averaging retain strong signal for the latter. The reference comparison favors the local pipeline under the recorded budget, with clustered uncertainty estimates, but cannot isolate an architectural cause or establish superiority to the full published benchmark.
+
+Future evaluation should repeat training seeds, use simulation-cluster uncertainty throughout, compare all pipelines under shared budgets, and test independently documented simulator transfer. The current results establish performance within the sampled IllustrisTNG LH setting, not robustness to observations or arbitrary astrophysical distributions.
+
+\section*{Contributions and Reproducibility}
+Aman prepared power-spectrum data and the autoencoder study; Meirzhan developed Ridge regression; Darkhan developed the MLP; Danial developed smaller CNNs; Alen developed larger CNNs; Yeradil developed CNN experiments on augmented data. Darkhan, Danial, and Aman contributed report improvements. The phase analysis is included as a project extension; the supplied instructions do not assign an individual experiment author.
+
+All report sources, figures, selected structured evidence, source hashes, and build instructions reside in \texttt{reports/v2/}. The supplied PDF is preserved. The report uses saved results without retraining or changing metrics. Original full-precision evidence remains in the repository and the local evidence snapshot; numbers in tables are rounded for readability. Compilation uses the bundled IEEEtran class and local assets.
+
+\begin{thebibliography}{3}
+\bibitem{camels} F. Villaescusa-Navarro et al., ``The CAMELS project: Cosmology and Astrophysics with MachinE Learning Simulations,'' \emph{Astrophys. J.}, vol. 915, p. 71, 2021.
+\bibitem{cmd} F. Villaescusa-Navarro et al., ``The CAMELS Multifield Dataset: Learning the Universe's Fundamental Parameters with Artificial Intelligence,'' \emph{Astrophys. J. Suppl. Ser.}, vol. 259, p. 61, 2022.
+\bibitem{cmdinference} CAMELS Multifield Dataset, ``Parameter inference,'' online documentation. \url{https://camels-multifield-dataset.readthedocs.io/en/latest/inference.html}.
+\end{thebibliography}
+\end{document}

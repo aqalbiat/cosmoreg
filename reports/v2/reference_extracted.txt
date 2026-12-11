@@ -1,0 +1,385 @@
+ 
+Power spectrum Data (Aman) 
+​
+Before the start of the training process for models based on MLP and Ridge regression, 
+power spectrum data must have been prepared for them. Here is the explanation of how that 
+power spectrum data is computed. 
+1.​ Firstly, we need to calculate the average density from the given map: 
+ 
+ρ =
+1
+𝑁
+2
+𝑖=1
+𝑁
+∑
+𝑗=1
+𝑁
+∑ρ𝑖, 𝑗
+In this case  is the size of the square map, 256.  
+𝑁
+2.​ Secondly, we need to obtain its density contrast: 
+ 
+δ(𝑥, 𝑦) = ρ(𝑥, 𝑦) − ρ
+ρ
+Here I am using 
+ as coordinate of the density pixels as in 
+ of the first equation, 
+𝑥, 𝑦
+𝑖, 𝑗
+interchangeably.   
+3.​ Thirdly, compute its Fourier transform:  
+ 
+δ(𝑥, 𝑦) = 𝐹{δ(𝑥, 𝑦)} 
+4.​ Then, we perform radial averaging to get each element of Power spectrum:  
+ 
+𝑃𝑗=
+1
+𝑀𝑗
+𝑘𝑗≤
+𝑘𝑥
+2+𝑘𝑦
+2<𝑘𝑗+1
+∑
+|𝐹(𝑘𝑥, 𝑘𝑦)|
+2
+In this formula 
+ usually means frequencies at which we are considering the energy 
+𝑘𝑥, 𝑘𝑦
+of 
+, also, it is the coordinates of the Fourier pixels. Then, we divided the cells 
+𝐹(𝑘𝑥, 𝑘𝑦)
+into bins, and calculated their average (
+ - size of the j-th bin, 
+- intervals of the 
+𝑀𝑗
+𝑘𝑗, 𝑘𝑗+1
+j-th bin). Here is the 2d visualization for the bin that is in the range of 5 to 6: 
+  
+Since Fourier transform gives us complex numbers, 
+ is just a sum of squares 
+|𝐹(𝑘𝑥, 𝑘𝑦)|
+2
+of its real and imaginary parts.  
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+Noise experiments (Yeradil) 
+ 
+The final step of the project was adding noisy or “corrupted” versions of the simulated 
+2D matter-density maps. The purpose of these noise experiments is to observe performance of 
+CNNs on corrupted maps. The formula used for adding noise is the following: 
+ 
+ 
+ρ𝑚
+∼(𝑥) = 𝑚𝑎𝑥(0, ρ𝑚(𝑥) + α𝑠𝑚ϵ𝑚(𝑥)), ϵ𝑚(𝑥) ∼𝑁(0, 1)
+ 
+ - clean matter density at pixel x. 
+ρ𝑚
+ - generated matter density at pixel x. 
+ρ𝑚
+∼
+ - standard gaussian noise with mean 0 and standard deviation 1. 
+ϵ𝑚(𝑥) ∼𝑁(0, 1)
+ - spatial standard deviation of the specified raw map. Multiplying by it 
+𝑠𝑚
+ensures the noise isn't huge on faint maps or tiny on bright maps, so that noise stays proportional 
+to the map itself. 
+ - noise strength, 
+ for 1% noise and 
+ for 5% noise. 
+α
+0. 01
+0. 05
+ 
+The formula allows to create one noisy copy for each map keeping the same float32 
+shape of 256x256 and the same target labels, 
+ and 
+. The generator visits maps.npy leaf from 
+Ω𝑚
+σ8
+every folder (fold1 - fold5, and test), and initializes the same random seed for each leaf so that 
+models trained on 1% noise are also tested on the same 1% which applies in the same way for 
+5%.  
+It was established that there are 2 groups of CNN models: 4 - 10 (Group 1), 12 - 16 
+(Group 2). After generation of the noise, these groups of CNN models are trained and evaluated 
+on the noisy data and are compared against the performance of the same CNN models on the 
+clean data. The arithmetic mean was calculated from the results of MAE and RMSE of models 
+inside the same group. The results show that while Group 2 noticeably outperforms Group 1 at 
+1% noise, the gap mostly vanishes at 5% noise. The performance of both groups slightly 
+diminished at 5% noise. 
+The limitations of this experiment include reused random seed and manifests, so that 
+identically shaped folders could get the same noise patterns, while manifest.json files were 
+copied from clean data without recording the noise settings. Also, this experiment does not prove 
+that adding noise to the data could improve performance of the models, nor the fact that a model 
+trained on original data could handle sudden noise. Further work might be needed to address 
+these limitations. 
+ 
+Group 
+Noise 
+MAE 
+ 
+Ω𝑚
+MAE 
+ 
+σ8
+RMSE 
+ 
+Ω𝑚
+RMSE 
+ 
+σ8
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+1 
+1% 
+0.048091 
+0.060267 
+0.060635 
+0.075177 
+2 
+1% 
+0.040007 
+0.053806 
+0.051386 
+0.068414 
+1 
+5% 
+0.050657 
+0.063962 
+0.063642 
+0.080117 
+2 
+5% 
+0.048518 
+0.063897 
+0.061519 
+0.080337 
+ 
+ 
+ 
+​
+​
+ 
+ 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+CNNs (Alen & Danial) 
+We have implemented 40 unique CNN architectures: five variants for 4, 6, 8, 10 layer CNNs, 6 
+variants for 12 and 14-layer CNNs, and 8 variants for 16-layer CNNs. Convolutional operations, 
+normalizations, activation functions, and pooling are each considered a separate layer. So, a 
+4-layer architecture does not mean that the architecture has 4 convolutional layers. There were 2 
+groups of CNNs: the first group contained 4, 6, 8, 10 layer CNNs, while the second group 
+contained 12, 14, 16 layers CNNs. Each group contained 20 models and was evaluated at level 1. 
+Then the best 10 models were selected and evaluated at level 2, and the best 5 models were 
+evaluated at level 3.  
+The validation training code utilizes folds 1-4 for training and fold 5 for validation, average MSE 
+across two unscaled targets, AdamW at learning rate 3*10E-4 and weight decay 10E-4, batch 
+size 32, gradient clipping at norm 1, and cosine annealing toward 10E-5 over 25 epochs. The 
+minimum validation MSE checkpoint is saved.  
+The winners of level 3 evaluation are model_10_5 and model_16_5, which were trained for 25 
+epochs on all 7200 development maps. The structures are:​
+CNN-10: three 3x3 convolutional blocks with 64, 128, 256 output channels, with each output 
+channel following a LeakyReLU activation. The first two blocks have 4x4 max pooling 
+operations after LeakyReLU, while the last block has adaptive average pooling to 2x2 and a 
+linear 1024-> 2 head. 
+CNN-16: 5 convolutions with output channels of 32, 64, 128, 128, and 128 and kernels of size 5, 
+5, 7, 3, and 3, respectively. There are 2 batch normalization layers, 4 LeakyReLU layers, 2 4X4 
+Max pooling layers, 1 adaptive average pooling to a 2x2 layer, and a 512->32->2 head. 
+The final checkpoint includes preprocessing statistics, the ID of the training simulation, settings, 
+and target means. It is tested that training IDs do not overlap with test IDs. 
+ 
+ 
+MLP experiments (Darkhan) 
+We trained multilayer perceptrons (MLPs) to predict 
+ and 
+ from the radially averaged log 
+Ω𝑚
+σ8
+power spectra described above. We tested 10, 30, 70, and 90 radial bins at each of the three 
+dataset levels and included the original 50-bin models as a reference. Within each level, all bin 
+counts used the same maps, labels, and simulation splits. The input layer had one feature per bin. 
+The two hidden layers had 64 and 32 neurons at levels 1 and 3, and 32 and 16 neurons at level 2. 
+Both hidden layers used ReLU activations. 
+For each new bin count, we rotated through five validation folds, training on four folds and 
+validating on the remaining one. We kept all maps from a simulation in the same split and fitted 
+the feature and target scalers on the training folds. Each run trained for up to 20 epochs using 
+AdamW and mean squared error on the standardized targets. We selected the epoch with the 
+lowest validation loss in each fold, then trained a fresh model on all five development folds for 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+the median of those five epoch counts. We saved all 12 final models before evaluating the 
+held-out test sets. 
+The test sets contained 13, 67, and 120 simulations at levels 1, 2, and 3, respectively. We 
+averaged the predictions from the 15 maps of each simulation before calculating mean absolute 
+error (MAE) and root mean squared error (RMSE) in the original target units. The baseline 
+predicted the mean of each target in the corresponding development set. 
+Lower are the final measurements on test data for all dimensions of data. 
+ 
+Ridge regression (Meirzhan) 
+Ridge regression is just linear model that predicts Ωm and σ8 from the 50-bin power 
+spectrum with an L2 penalty α that keeps coefficients small. So it is our simplest baseline. 
+Because power-spectrum values span several orders of magnitude, we first take log10 of every 
+bin and then standardize features. The scaler is fitted only on the training folds, so no 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+information leaks from validation or test data. We chose α separately for Ωm and σ8 from 41 
+values between 10⁻⁶ and 10⁴ using 5-fold cross-validation: train on four folds, validate on the 
+fifth, and rotate. And the final model was trained on all 5 development folds with the chosen α 
+and evaluated once on the held-out test set. We report MAE and RMSE per map, and per 
+simulation, where the 15 predictions from each simulation are averaged first. 
+Ridge captures part of the signal, but not much. On the level-3 test set it reaches RMSE 
+0.093 for Ωm and 0.100 for σ8, compared with 0.120 and 0.112 for a baseline that always 
+predicts the training mean. Averaging the 15 maps of each simulation lowers the errors to 0.083 
+and 0.094. σ8 is the harder target: at level 1 Ridge is slightly worse than the baseline for σ8 
+(0.107 vs 0.105), although that test set contains only 13 simulations. The cross-validation curves 
+are almost flat and larger levels did not give lower errors. This suggests that model is limited by 
+being linear rather than by overfitting. Ridge performs almost the same as the MLP on the same 
+spectra, so the limiting factor is the information in power spectrum itself, which explains why the 
+CNNs working on the full maps do much better. 
+We repeated the same Ridge procedure on spectra recomputed with 10, 30, 70, and 90 
+radial bins, keeping the maps, labels, simulation splits, α grid, and cross-validation identical, 
+with D = 50 as the reference. D = 50 run reproduces our original numbers exactly. The number of 
+bins has almost no effect: at level 3, the test RMSE for Ωm stays between 0.0925 and 0.0935, 
+and for σ8 it stays at about 0.100 for every D. Only D = 10 is slightly worse for Ωm, while 30 
+bins already perform as well as 50, 70, or 90. Cross-validation chose a larger α as D grew, which 
+suggests that the extra bins mostly add redundant, correlated information that Ridge has to 
+suppress. For Ridge, a 30-number summary of the spectrum is therefore enough, and its accuracy 
+is limited by linear model rather than by spectral resolution.  
+ 
+Level 3 test 
+D = 10 
+D = 30 
+D = 50 
+D = 70 
+D = 90 
+RMSE Ωm, 
+per map 
+0.0935 
+0.0926 
+0.0925 
+0.0926 
+0.0926 
+RMSE Ωm, 
+per 
+simulation 
+0.0841 
+0.0829 
+0.0827 
+0.0827 
+0.0829 
+RMSE σ8, 
+per map 
+0.1003 
+0.1000 
+0.1000 
+0.1000 
+0.1000 
+RMSE σ8, 
+per 
+simulation 
+0.0944 
+0.0940 
+0.0940 
+0.0940 
+0.0941 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+Chosen α 
+(Ωm / σ8) 
+32 / 32 
+100 / 178 
+178 / 316 
+178 / 316 
+316 / 562 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Autoencoders (Aman) 
+    We tried to learn some compressed features using a convolutional autoencoder and use ridge 
+regression on that hidden learned code. The architecture of the mentioned autoencoder: 
+Encoder (channels × height × width): 
+1 × 256 × 256 
+  →  8 × 128 × 128 
+  → 16 ×  64 ×  64 
+  → 32 ×  32 ×  32 
+  → 32 ×  16 ×  16 
+  → flatten to 8,192 → Linear(8,192 → D) 
+ 
+Decoder: 
+D → Linear(D → 8,192) → reshape to 32 × 16 × 16 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+  → 32 ×  32 ×  32 
+  → 16 ×  64 ×  64 
+  →  8 × 128 × 128 
+  →  1 × 256 × 256 
+In this configuration, we tried various latent feature sizes: 10, 30, 50, 70, 90 
+The usage of autoencoders did not improve the regression that much compared to the ridge 
+regression on spectral data or MLP. CNNs also were much better at predicting the needed 
+cosmological parameters.  
+ 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+  
+  
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+ 
+Addressing the improvements for report 
+ 
+So, the comparison between all of the classes of models used in this project: 
+ 
+ 
+Regarding the data splits: 
+ 
+Here each map is carved out of some cube. The cubes are the results of the CAMELS simulation. 
+From each cube they cropped 15 different 2d maps. When we were dividing the maps into the 
+three levels we wanted to make sure that all maps from one simulation were in one fold. So since 
+level one data was generated from 67 simulations, it means that there were overall 67*15=1005 
+maps. Then it was divided into five cross-validation folds containing 11, 11, 11, 11, and 10 
+simulations each. Then the leftover 13 simulations were held out from training and validation for 
+final evaluation of the models. The same logic was applied to level-2 and level-3 data.  
+ 
+ 
+ 
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 
+
+ 
+Regarding the comparison with the reference model:  
+ 
+This graph above shows the training of the reference model given from the CAMELS project.  
+ 
+This graph above shows the comparison between our best CNN and the reference model. Local 
+CNN is our model. CMD o3_err is the reference model.  
+ 
+ 
+ And this graph above shows the distribution of (true; predicted) pairs for both 
+ and 
+.  
+Ω𝑚
+σ8
+Cosmological Parameter Inference From Simulated Matter Density Fields With CNN 
+Link to repository: https://github.com/aqalbiat/cosmoreg 

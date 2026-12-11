@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "pages": 7,
+  "empty_pages": [],
+  "outside_page": [],
+  "external_links": [
+    "https://camels-multifield-dataset.readthedocs.io/en/latest/inference.html",
+    "https://drive.google.com/drive/folders/1hDsN-rlNSmppnoENK3Agqcwlt02ySRH9",
+    "https://github.com/aqalbiat/cosmoreg"
+  ]
+}

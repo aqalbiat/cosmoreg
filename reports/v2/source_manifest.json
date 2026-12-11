@@ -1,0 +1,362 @@
+[
+  {
+    "source": "reports/v1/figures/augmentation.png",
+    "local": "figures/noise.png",
+    "sha256": "327a6cf0474d9f8f17bbb31d49f69a25637cff35bf9bd826232dda261dc3aa3a"
+  },
+  {
+    "source": "results/ridge_other_dims/rmse_vs_D.png",
+    "local": "figures/ridge_bins.png",
+    "sha256": "5b0d982f8bcca7429e4bc7d82a03a4def86869a12595e82886a04328394fc958"
+  },
+  {
+    "source": "results/ridge/cv_curves.png",
+    "local": "figures/ridge_cv.png",
+    "sha256": "279a5c014b8aae1a388eeb3ba579a5331f6b5d1aef64b7d37efab4aa35646f44"
+  },
+  {
+    "source": "mlp/bin_study_results/mlp_test_error_by_bin.png",
+    "local": "figures/mlp_bins.png",
+    "sha256": "c2aa3591262244be703fdb2a6db25769a20e6b9a55753cccb1d08a1b265f4280"
+  },
+  {
+    "source": "reports/v1/figures/cnn_validation_summary.pdf",
+    "local": "figures/cnn_validation.pdf",
+    "sha256": "39b0e59763f53083889b088970e3a5550fd530c1d517cfa314ff4b29e8937f7c"
+  },
+  {
+    "source": "autoencoders/results/01_cv_normalized_mae_vs_dimension.pdf",
+    "local": "figures/autoencoder_cv.pdf",
+    "sha256": "231d81f66b03bb23147f79737ae32319bb2e9c72c60fba288befd38b3bbdb4ba"
+  },
+  {
+    "source": "autoencoders/results/18_selected_reconstructions_level3_D10.pdf",
+    "local": "figures/autoencoder_reconstruction.pdf",
+    "sha256": "c5091bb385009212612f0250be4cf541206ceb5ca7afa98c86ea9299b970357c"
+  },
+  {
+    "source": "compare_with_reference/figures/reference_training.pdf",
+    "local": "figures/reference_training.pdf",
+    "sha256": "a321e1ec051e8de4b74fee0bead152112b9081c76f0713bfe4aec872fbab4099"
+  },
+  {
+    "source": "compare_with_reference/figures/test_errors.pdf",
+    "local": "figures/reference_errors.pdf",
+    "sha256": "962e449ce99726457ba16218a7c6239eaafd97b2b2dd5d28c9c88486f6091c9c"
+  },
+  {
+    "source": "compare_with_reference/figures/test_predictions.pdf",
+    "local": "figures/reference_predictions.pdf",
+    "sha256": "7340ed9198b786da963d2bcabf3602784872e6a007823f67ef10003270569d03"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/figures/01_visual_and_spectrum_check.png",
+    "local": "figures/phase_visual.png",
+    "sha256": "3710e075b7a55c91cfcb2cff89765f4ee128cdfbd4363bf4199cd7cace925288"
+  },
+  {
+    "source": "results/ridge/ridge_results.csv",
+    "local": "evidence/results/ridge/ridge_results.csv",
+    "sha256": "83c5e4aea0f17692c164ac28eb48e11a93a09bf0859e410bf5e895fb1b89973c"
+  },
+  {
+    "source": "results/ridge_other_dims/ridge_other_dims_results.csv",
+    "local": "evidence/results/ridge_other_dims/ridge_other_dims_results.csv",
+    "sha256": "fa3c995e2fe341e7ad9e1aa1df26e761ad9cfdad9b5aef223fc409b842c16db4"
+  },
+  {
+    "source": "autoencoders/results/metrics.csv",
+    "local": "evidence/autoencoders/results/metrics.csv",
+    "sha256": "e6d101652fb9f6adacf345e69e52ddd9e1dfc7868546515bd90a1fa0602fba67"
+  },
+  {
+    "source": "autoencoders/results/README.md",
+    "local": "evidence/autoencoders/results/README.md",
+    "sha256": "290fa24b15f51a6a82a6e08d472ca7534b6f2082f4faf64f9ce2b762dca29cbd"
+  },
+  {
+    "source": "mlp/bin_study_results/summary.json",
+    "local": "evidence/mlp/bin_study_results/summary.json",
+    "sha256": "b5580eb11a5ccf531c458b76054765b37a3fba4606b1b870416dd4d538821a86"
+  },
+  {
+    "source": "compare_with_reference/RESULTS.md",
+    "local": "evidence/compare_with_reference/RESULTS.md",
+    "sha256": "7a9f1f0a7de5e34eafb8c62e5b0e76fbf718a2234c7039fd750219df618f872a"
+  },
+  {
+    "source": "compare_with_reference/REFERENCE.md",
+    "local": "evidence/compare_with_reference/REFERENCE.md",
+    "sha256": "4097f8e33b7ae24548ae68a2b6002711be05b2b2ba9b75d7453bf40b9c0f8689"
+  },
+  {
+    "source": "compare_with_reference/metrics.json",
+    "local": "evidence/compare_with_reference/metrics.json",
+    "sha256": "53c4ad47469a91033ddeafc43986d79764fc19768e341b14c4e213cb3801abdd"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/summary.json",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/summary.json",
+    "sha256": "805d114a2f7d930c445d1699442027215165bd08c5561c45fa42efaf8af6ab23"
+  },
+  {
+    "source": "reports/v1/tables/common_test.tex",
+    "local": "evidence/reports/v1/tables/common_test.tex",
+    "sha256": "7401b4ab2e1f98f4999b59385eaa718b51a38ce67fd21e4551ce9b92b225f7ae"
+  },
+  {
+    "source": "reports/v1/tables/noise_test.tex",
+    "local": "evidence/reports/v1/tables/noise_test.tex",
+    "sha256": "c3970f872ef86807ab6f43aa68dfeef54414009f556165fb0383cbf7b5dc87c3"
+  },
+  {
+    "source": "mlp/bin_study_results/D=10/level1/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=10/level1/test_results.json",
+    "sha256": "c60d586a569fdec12a3c2437b7452d468bb7d96a38e3b91000af33b85f7f4145"
+  },
+  {
+    "source": "mlp/bin_study_results/D=10/level2/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=10/level2/test_results.json",
+    "sha256": "f59eefb7cea3148720a77a6fee89fa9d5f95dc41c2013858a0f11082251a514f"
+  },
+  {
+    "source": "mlp/bin_study_results/D=10/level3/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=10/level3/test_results.json",
+    "sha256": "cd5f71d0930fefcc72d5da317f38908b7e0fceb39738c237dbca8a4978ac7c89"
+  },
+  {
+    "source": "mlp/bin_study_results/D=30/level1/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=30/level1/test_results.json",
+    "sha256": "34e3848226b286f65a2c31758ba5fd70378dc098d2e56a7a7cc9df5a53d2b2b2"
+  },
+  {
+    "source": "mlp/bin_study_results/D=30/level2/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=30/level2/test_results.json",
+    "sha256": "c63585990267254904f6996a10bfee0e1ae66a8258e7a8323c8718c3fb61b928"
+  },
+  {
+    "source": "mlp/bin_study_results/D=30/level3/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=30/level3/test_results.json",
+    "sha256": "38983015d0cc4c4c3e1d0357a0bc1ec3c62bcee32446c12aca8ccfa80ebc8241"
+  },
+  {
+    "source": "mlp/bin_study_results/D=70/level1/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=70/level1/test_results.json",
+    "sha256": "8c09e3b73353418fc40970b6f747533347f78c31bc9d6081197fd661283b4d9d"
+  },
+  {
+    "source": "mlp/bin_study_results/D=70/level2/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=70/level2/test_results.json",
+    "sha256": "d5fa9c68d4b2696dbfd953eaa31b5a26cecdd652c62510154157cba4a67f995b"
+  },
+  {
+    "source": "mlp/bin_study_results/D=70/level3/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=70/level3/test_results.json",
+    "sha256": "ee92bb6c683220408c34d15730c8213ce974a1256996c7a4ee6dd17f6acf9c40"
+  },
+  {
+    "source": "mlp/bin_study_results/D=90/level1/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=90/level1/test_results.json",
+    "sha256": "773e36aa73c1604376185a9376582491347fc4bfd3b7676e4fdecc1a4901869c"
+  },
+  {
+    "source": "mlp/bin_study_results/D=90/level2/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=90/level2/test_results.json",
+    "sha256": "f7b631f58c07a99b9272c0d4433c28c2633b5151a46e6abcaf8b237a7a2dc3e6"
+  },
+  {
+    "source": "mlp/bin_study_results/D=90/level3/test_results.json",
+    "local": "evidence/mlp/bin_study_results/D=90/level3/test_results.json",
+    "sha256": "16e57ca831db984f896c025968ab4e4b221f92327df7f00e609bb8264b916a53"
+  },
+  {
+    "source": "results_level1_alen.json",
+    "local": "evidence/results_level1_alen.json",
+    "sha256": "27f39168d1c2102dfe6f0fc58fd3c4dcb079268eaa4489beb9cccffc9bb7fea2"
+  },
+  {
+    "source": "results_level2_alen.json",
+    "local": "evidence/results_level2_alen.json",
+    "sha256": "4ed183813c3a4b11e7eac1684976a0ee591caa5114458da1aa9130d799540a94"
+  },
+  {
+    "source": "results_level3_alen.json",
+    "local": "evidence/results_level3_alen.json",
+    "sha256": "4a2cf6af68713fb80ec90e2d44a13f837288c2af65bf5217e40f376169e04d2d"
+  },
+  {
+    "source": "results_level1_danial.json",
+    "local": "evidence/results_level1_danial.json",
+    "sha256": "aa56e27d48d5a0a54ef5e0892d697f8951522fed9de727691db324c26678ee5d"
+  },
+  {
+    "source": "results_level2_danial.json",
+    "local": "evidence/results_level2_danial.json",
+    "sha256": "5365825e92cccb7179af10fa7729cad8db16dff17832c69e5259e50542dfcc90"
+  },
+  {
+    "source": "results_level3_danial.json",
+    "local": "evidence/results_level3_danial.json",
+    "sha256": "0f918b5a9a9d27a39070d18a9e674811eec61d33048a92e56c03347fc53884ad"
+  },
+  {
+    "source": "mlp/level1/level1_test_results.json",
+    "local": "evidence/mlp/level1/level1_test_results.json",
+    "sha256": "75ce289eba6399c96b634ce4c5ad1f93cabec2089a54e4cb43184b0dc6b1428e"
+  },
+  {
+    "source": "mlp/level2/level2_test_results.json",
+    "local": "evidence/mlp/level2/level2_test_results.json",
+    "sha256": "17e89afd84850e944d445cd81d474f59164be50e54e52775bb44e0870b55962d"
+  },
+  {
+    "source": "mlp/level3/level3_test_results.json",
+    "local": "evidence/mlp/level3/level3_test_results.json",
+    "sha256": "a1b8969cd653454e9046fec753a10e33e6b1d67a0fa191362cb1e6525037226e"
+  },
+  {
+    "source": "config.yaml",
+    "local": "evidence/config.yaml",
+    "sha256": "e6e827a9f10e4eed4b2bbf608fba86de324d78e94133f2f7224bb94a3b2133d6"
+  },
+  {
+    "source": "camels_pipeline/splits.py",
+    "local": "evidence/camels_pipeline/splits.py",
+    "sha256": "54044cb930e4605374b5eece922f6ebd5509cf125d68f769ce9d6da7d8879526"
+  },
+  {
+    "source": "camels_pipeline/spectrum.py",
+    "local": "evidence/camels_pipeline/spectrum.py",
+    "sha256": "0f765f9e9e8dd63814ef195ee2762c171de51ecb277c308963286c0f6725564b"
+  },
+  {
+    "source": "models/cnn10layer1.py",
+    "local": "evidence/models/cnn10layer1.py",
+    "sha256": "38406219fc1345ebe1075fe090334472de83a953d8500274db4d075771f05f72"
+  },
+  {
+    "source": "models/cnn16layer1.py",
+    "local": "evidence/models/cnn16layer1.py",
+    "sha256": "38e9d343986761a02026f1f30d628342705533b415ad825a85003e95667e2028"
+  },
+  {
+    "source": "train_single.py",
+    "local": "evidence/train_single.py",
+    "sha256": "4cce587c2fe3b132595adaa498b8b00a4fe43833b21b3702c346a599983b81ff"
+  },
+  {
+    "source": "final_train_cnn.py",
+    "local": "evidence/final_train_cnn.py",
+    "sha256": "c43f123417ff8f5d04a4bd619fe41ae82ea380ed439203cafda3b003d15def7b"
+  },
+  {
+    "source": "autoencoders/model.py",
+    "local": "evidence/autoencoders/model.py",
+    "sha256": "f6682a3f4b98cc7bb8ace11dd92ab5488ab4583568049578d81f6ad4729ddc11"
+  },
+  {
+    "source": "autoencoders/experiment.py",
+    "local": "evidence/autoencoders/experiment.py",
+    "sha256": "e36159127b25ba4a37c9f9075b27d7e01886b22369e6fc3bf8db9bf9c72f2fba"
+  },
+  {
+    "source": "mlp/bin_study.py",
+    "local": "evidence/mlp/bin_study.py",
+    "sha256": "d546c963b403cd0dfa934bb09768c1d957970c797f07594ebd292fefb6f73915"
+  },
+  {
+    "source": "augment/augmentation.py",
+    "local": "evidence/augment/augmentation.py",
+    "sha256": "4e856592ae5a8d87383e51b36940dce806919aee331d2315ce898eb21ccfdf33"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/phase_randomization/transform.py",
+    "local": "evidence/cosmoreg_phase_randomization/phase_randomization/transform.py",
+    "sha256": "261e9466bb722c6fa11f77e4bb50f2d1a9ec0f3b59e8f5fe1b7dee0148d834f6"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/phase_randomization/experiment.py",
+    "local": "evidence/cosmoreg_phase_randomization/phase_randomization/experiment.py",
+    "sha256": "89b0c25d27f4916dec8e00e4d9e9e7ea855590768d1cdf5a5b6cef96c81bbeab"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/original/metrics.json",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/original/metrics.json",
+    "sha256": "16c0a793cb56843bfef1703737132ebd0cdfa38ade1b0441aaac8a6c89363701"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_predictions.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_predictions.npy",
+    "sha256": "299b97c77c908fcba6a16e252a89368f9fda3c3d5e008258decb6efb4c56ded3"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_labels.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_labels.npy",
+    "sha256": "6ca2f07b807da6e81caebd70ed7bf3ada1c273007ddbba2e3abd360f7a8ccfb2"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_simulation_ids.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/original/test_simulation_ids.npy",
+    "sha256": "7c8bcf26ec530444d5c98700ed9f4f6dd74e4eb8e9a12d052c2361d88a8fd9a1"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/metrics.json",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/metrics.json",
+    "sha256": "9a2ee9f709e2ab6b8e8e34939f29c1230225d11fc7d63eaade664a9a81825f67"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_predictions.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_predictions.npy",
+    "sha256": "7d028c8363af4871240dce2266d727a579af4b6a98fb81a0af41ed699251a610"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_labels.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_labels.npy",
+    "sha256": "6ca2f07b807da6e81caebd70ed7bf3ada1c273007ddbba2e3abd360f7a8ccfb2"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_simulation_ids.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/log_field/test_simulation_ids.npy",
+    "sha256": "7c8bcf26ec530444d5c98700ed9f4f6dd74e4eb8e9a12d052c2361d88a8fd9a1"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/metrics.json",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/metrics.json",
+    "sha256": "8cce8318bc8469a8e7630740bd0ce6107833144f5d4eb82867196071aa1f5d44"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_predictions.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_predictions.npy",
+    "sha256": "67fd9a013357b875fde8d4de15965e489c9da7d60308d79ff2dcf0a62287a61d"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_labels.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_labels.npy",
+    "sha256": "6ca2f07b807da6e81caebd70ed7bf3ada1c273007ddbba2e3abd360f7a8ccfb2"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_simulation_ids.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear_orig/test_simulation_ids.npy",
+    "sha256": "7c8bcf26ec530444d5c98700ed9f4f6dd74e4eb8e9a12d052c2361d88a8fd9a1"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/metrics.json",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/metrics.json",
+    "sha256": "ebbaa84063ecc159d32b9c01200998234f1d3871e6123d20cfd9d90912d4eeea"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_predictions.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_predictions.npy",
+    "sha256": "8ee98bcf38190bcce7a207d501d0dc1d18fa1bc400d969aea321cc61477171e1"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_labels.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_labels.npy",
+    "sha256": "6ca2f07b807da6e81caebd70ed7bf3ada1c273007ddbba2e3abd360f7a8ccfb2"
+  },
+  {
+    "source": "cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_simulation_ids.npy",
+    "local": "evidence/cosmoreg_phase_randomization/runs/level3/model_16_5/delta_linear/test_simulation_ids.npy",
+    "sha256": "7c8bcf26ec530444d5c98700ed9f4f6dd74e4eb8e9a12d052c2361d88a8fd9a1"
+  }
+]

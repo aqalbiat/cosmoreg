@@ -1,0 +1,126 @@
+{
+  "evaluated_utc": "2026-12-10T14:17:55.534972+00:00",
+  "settings_locked_utc": "2026-12-10T14:17:29.678492+00:00",
+  "scientific_results": true,
+  "suite": "IllustrisTNG",
+  "field": "Mtot",
+  "level": 3,
+  "redshift": "0.00",
+  "targets": [
+    "Omega_m",
+    "sigma_8"
+  ],
+  "maps": 1800,
+  "simulations": 120,
+  "metric_unit": "individual original maps, without test-time augmentation",
+  "point_estimates": {
+    "local": {
+      "MAE": [
+        0.014682082695265612,
+        0.02546292460627026
+      ],
+      "RMSE": [
+        0.019225711896786894,
+        0.03248727547636191
+      ]
+    },
+    "reference": {
+      "MAE": [
+        0.02306306802564197,
+        0.03970392064915763
+      ],
+      "RMSE": [
+        0.029998085237717728,
+        0.05025161405946911
+      ]
+    },
+    "reference_minus_local": {
+      "MAE": [
+        0.008380985330376359,
+        0.014240996042887366
+      ],
+      "RMSE": [
+        0.010772373340930834,
+        0.0177643385831072
+      ]
+    }
+  },
+  "paired_bootstrap_95_ci": {
+    "local": {
+      "MAE": [
+        [
+          0.013701275609123209,
+          0.01570393959463884
+        ],
+        [
+          0.023648997688459027,
+          0.02738290615214242
+        ]
+      ],
+      "RMSE": [
+        [
+          0.01799998712662913,
+          0.02045732636531874
+        ],
+        [
+          0.030260787369555234,
+          0.03478246556470689
+        ]
+      ]
+    },
+    "reference": {
+      "MAE": [
+        [
+          0.02113503287701557,
+          0.025020919828054804
+        ],
+        [
+          0.03628522686577505,
+          0.04317514252662658
+        ]
+      ],
+      "RMSE": [
+        [
+          0.02773312870661229,
+          0.032215942485339225
+        ],
+        [
+          0.04649446712721429,
+          0.05397851712630909
+        ]
+      ]
+    },
+    "reference_minus_local": {
+      "MAE": [
+        [
+          0.007032511019354894,
+          0.009780721654908524
+        ],
+        [
+          0.010778500900500348,
+          0.017727608009345006
+        ]
+      ],
+      "RMSE": [
+        [
+          0.009048120274646347,
+          0.012502851911430591
+        ],
+        [
+          0.014112451635475351,
+          0.021307966323005776
+        ]
+      ]
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261210,
+    "unit": "simulation_id",
+    "confidence": 0.95
+  },
+  "local_model": "model_16_5",
+  "reference": "released o3_err, new local training, reduced budget",
+  "uncertainty_note": "CIs describe held-out simulation sampling conditional on fixed fitted models. One training seed; no seed-variance estimate. Predictive std heads are separate per-input quantities, not CIs.",
+  "settings_lock_sha256": "aa9ae3942d8ae740442fb540ebb44d21ccc5aac446ca18fa2a4665b154ea13a3"
+}

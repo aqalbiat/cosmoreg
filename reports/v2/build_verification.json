@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "diagnostics": [],
+  "missing_figures": [],
+  "hash_failures": [],
+  "figure_count": 14,
+  "evidence_files": 72,
+  "pdf_sha256": "2443166d5627c42d7515860ccdb972770f5ebe791a88cd52422b733dc4b8a338",
+  "pages": 7,
+  "underfull_boxes": 14
+}
